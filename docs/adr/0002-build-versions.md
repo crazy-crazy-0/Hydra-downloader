@@ -10,10 +10,12 @@ Room 2.8.5, Chaquopy 17.2.0.
 All versions were read from Google Maven, Maven Central and the Gradle Plugin Portal metadata on
 2026-12-11, not from memory.
 
-**Kotlin is pinned to 2.3.21, not 2.4/2.5.** Hilt 2.58's processor reads Kotlin metadata through
-`kotlin-metadata-jvm`, which tops out at metadata 2.3.0; a 2.4 compiler emits 2.4.0 and the build
-fails with `Provided Metadata instance has version 2.4.0, while maximum supported version is 2.3.0`.
-Kotlin 2.3.21, KSP 2.3.15 and Hilt 2.58 are the set that agrees with each other on AGP 8.13.
+**Kotlin is pinned to 2.3.21 and the metadata reader is forced forward.** Hilt 2.58 ships a
+`kotlin-metadata-jvm` that reads Kotlin metadata up to 2.3.0, but several dependencies are built with
+Kotlin 2.4 and carry 2.4.0 metadata, which aborts the build with `Provided Metadata instance has
+version 2.4.0, while maximum supported version is 2.3.0`. The root build forces
+`org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0` onto every KSP processor classpath, which is the
+remedy the error names.
 
 **Hilt is pinned to 2.58, not 2.61.** Dagger 2.59 made AGP 9 a hard requirement of the Hilt Gradle
 plugin; 2.59.1 turned that into the explicit check `The Hilt Android Gradle plugin is only compatible

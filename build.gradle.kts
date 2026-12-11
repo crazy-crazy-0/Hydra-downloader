@@ -23,6 +23,15 @@ subprojects {
         parallel = true
     }
 
+    // Hilt 2.58 ships a kotlin-metadata-jvm that reads Kotlin metadata up to 2.3.0, while several
+    // dependencies are built with Kotlin 2.4 and carry 2.4.0 metadata. Upgrading the reader on the
+    // annotation-processor classpath is the remedy the error itself names.
+    configurations.configureEach {
+        if (name.startsWith("ksp") || name.startsWith("Ksp")) {
+            resolutionStrategy.force("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
+        }
+    }
+
     extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension>("ktlint") {
         android.set(
             project.plugins.hasPlugin("com.android.application") ||
