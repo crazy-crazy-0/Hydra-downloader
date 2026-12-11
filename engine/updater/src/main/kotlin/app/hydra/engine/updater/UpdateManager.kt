@@ -96,7 +96,7 @@ public class UpdateManager
                         is HydraResult.Success -> result.value
                     }
                 val entry =
-                    manifest.value.entries.firstOrNull {
+                    manifest.entries.firstOrNull {
                         it.module.equals(module.name, ignoreCase = true) && it.version == version
                     } ?: return@withContext HydraResult.Failure(
                         HydraError(
