@@ -4,11 +4,16 @@
 
 ## Decision
 
-AGP 8.13.2, Gradle 8.13, Kotlin 2.4.21, KSP 2.3.15, Compose BOM 2026.12.00, Hilt 2.61,
+AGP 8.13.2, Gradle 8.13, Kotlin 2.3.21, KSP 2.3.15, Compose BOM 2026.12.00, Hilt 2.61,
 Room 2.8.5, Chaquopy 17.2.0.
 
 All versions were read from Google Maven, Maven Central and the Gradle Plugin Portal metadata on
 2026-12-11, not from memory.
+
+**Kotlin is pinned to 2.3.21, not 2.4/2.5.** Hilt 2.58's processor reads Kotlin metadata through
+`kotlin-metadata-jvm`, which tops out at metadata 2.3.0; a 2.4 compiler emits 2.4.0 and the build
+fails with `Provided Metadata instance has version 2.4.0, while maximum supported version is 2.3.0`.
+Kotlin 2.3.21, KSP 2.3.15 and Hilt 2.58 are the set that agrees with each other on AGP 8.13.
 
 **Hilt is pinned to 2.58, not 2.61.** Dagger 2.59 made AGP 9 a hard requirement of the Hilt Gradle
 plugin; 2.59.1 turned that into the explicit check `The Hilt Android Gradle plugin is only compatible
