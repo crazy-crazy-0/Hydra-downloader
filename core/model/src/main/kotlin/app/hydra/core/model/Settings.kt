@@ -61,5 +61,5 @@ public object SettingsDefaults {
     public const val VIDEO_TEMPLATE: String = "%(title).150B [%(id)s].%(ext)s"
     public const val AUDIO_TEMPLATE: String = "%(artist,uploader)s - %(title).120B.%(ext)s"
     public const val PLAYLIST_TEMPLATE: String = "%(playlist_index)03d - %(title).120B.%(ext)s"
-    public const val MAX_PARALLEL_RANGE: IntRange = 1..5
+    public val MAX_PARALLEL_RANGE: IntRange = 1..5
 }
