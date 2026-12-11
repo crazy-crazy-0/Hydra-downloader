@@ -10,6 +10,12 @@ Room 2.8.5, Chaquopy 17.2.0.
 All versions were read from Google Maven, Maven Central and the Gradle Plugin Portal metadata on
 2026-12-11, not from memory.
 
+**Hilt is pinned to 2.58, not 2.61.** Dagger 2.59 made AGP 9 a hard requirement of the Hilt Gradle
+plugin; 2.59.1 turned that into the explicit check `The Hilt Android Gradle plugin is only compatible
+with Android Gradle plugin (AGP) version 9.0.0 or higher`. 2.58 is the last release that accepts AGP
+8.x, so AGP 8.13.2 and Hilt 2.58 ship together. Upgrading Hilt to 2.6x and AGP to 9.x must happen in
+the same change.
+
 ## Why not AGP 9.x
 
 AGP 9.5 is current, but it changes the module DSL (built-in Kotlin support, new `android` block

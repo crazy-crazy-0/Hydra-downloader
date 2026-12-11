@@ -35,8 +35,8 @@ import app.hydra.core.designsystem.component.FormatChip
 import app.hydra.core.designsystem.component.HydraThumbnail
 import app.hydra.core.designsystem.component.HydraTopBar
 import app.hydra.core.designsystem.theme.HydraSpacing
-import app.hydra.core.model.HistoryStatus
 import app.hydra.core.model.HistorySort
+import app.hydra.core.model.HistoryStatus
 import app.hydra.core.ui.format.Formatters
 
 /** Archived downloads (§24.4). */

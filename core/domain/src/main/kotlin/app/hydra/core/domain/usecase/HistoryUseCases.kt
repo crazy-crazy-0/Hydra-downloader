@@ -1,9 +1,9 @@
 package app.hydra.core.domain.usecase
 
 import androidx.paging.PagingData
+import app.hydra.core.domain.repository.HistoryRepository
 import app.hydra.core.model.HistoryFilter
 import app.hydra.core.model.HistoryItem
-import app.hydra.core.domain.repository.HistoryRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

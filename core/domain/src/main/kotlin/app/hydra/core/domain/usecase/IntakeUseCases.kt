@@ -1,6 +1,8 @@
 package app.hydra.core.domain.usecase
 
 import app.hydra.core.common.HydraClock
+import app.hydra.core.domain.repository.JobRepository
+import app.hydra.core.domain.repository.MediaRepository
 import app.hydra.core.model.DownloadJob
 import app.hydra.core.model.DownloadRequest
 import app.hydra.core.model.HydraError
@@ -8,8 +10,6 @@ import app.hydra.core.model.HydraResult
 import app.hydra.core.model.JobState
 import app.hydra.core.model.MediaInfo
 import app.hydra.core.model.Preset
-import app.hydra.core.domain.repository.JobRepository
-import app.hydra.core.domain.repository.MediaRepository
 import javax.inject.Inject
 
 /** Resolves a URL to metadata (§24.2). */

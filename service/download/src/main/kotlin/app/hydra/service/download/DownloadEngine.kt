@@ -14,9 +14,6 @@ import app.hydra.engine.python.PythonBridge
 import app.hydra.engine.ytdlp.ErrorClassifier
 import app.hydra.engine.ytdlp.YtDlpJobBuilder
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.io.File
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -26,6 +23,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import java.io.File
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Runs one job to completion (§45).

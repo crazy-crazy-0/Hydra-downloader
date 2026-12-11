@@ -11,10 +11,10 @@ import app.hydra.core.model.HydraResult
 import app.hydra.core.model.Preset
 import app.hydra.core.ui.base.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** State of the Home screen (§24.1). */
 public data class HomeUiState(

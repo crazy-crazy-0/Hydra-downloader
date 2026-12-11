@@ -1,11 +1,11 @@
 package app.hydra.core.domain.usecase
 
+import app.hydra.core.domain.repository.AuthRepository
+import app.hydra.core.domain.repository.EngineRepository
 import app.hydra.core.model.EngineModule
 import app.hydra.core.model.HydraResult
 import app.hydra.core.model.SelfTestStep
 import app.hydra.core.model.UpdateInfo
-import app.hydra.core.domain.repository.AuthRepository
-import app.hydra.core.domain.repository.EngineRepository
 import javax.inject.Inject
 
 /** Asks the Update Center for available engine updates (§43). */

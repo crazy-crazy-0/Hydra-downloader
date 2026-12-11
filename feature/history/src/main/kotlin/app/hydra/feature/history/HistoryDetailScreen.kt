@@ -15,18 +15,18 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.hydra.core.designsystem.component.HydraTopBar
 import app.hydra.core.designsystem.theme.HydraSpacing
 import app.hydra.core.domain.usecase.ObserveHistoryItemUseCase
 import app.hydra.core.model.HistoryItem
 import app.hydra.core.ui.format.Formatters
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 /** One archived download (§24.4). */
 @HiltViewModel

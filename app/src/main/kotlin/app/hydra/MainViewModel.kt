@@ -5,10 +5,10 @@ import androidx.lifecycle.viewModelScope
 import app.hydra.core.domain.repository.SettingsRepository
 import app.hydra.core.model.HydraSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import javax.inject.Inject
 
 /** Supplies the theme settings to the single activity (§29). */
 @HiltViewModel

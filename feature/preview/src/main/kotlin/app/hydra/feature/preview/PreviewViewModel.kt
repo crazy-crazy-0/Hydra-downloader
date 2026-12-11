@@ -13,9 +13,9 @@ import app.hydra.core.model.MediaInfo
 import app.hydra.core.model.Preset
 import app.hydra.core.ui.base.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Tabs on the Preview screen (§24.2). */
 public enum class PreviewTab {

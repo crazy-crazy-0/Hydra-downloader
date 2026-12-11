@@ -1,7 +1,7 @@
 package app.hydra.core.domain.usecase
 
-import app.hydra.core.model.HydraSettings
 import app.hydra.core.domain.repository.SettingsRepository
+import app.hydra.core.model.HydraSettings
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

@@ -2,8 +2,8 @@ package app.hydra.engine.updater
 
 import android.content.Context
 import app.hydra.core.common.IoDispatcher
-import app.hydra.core.database.dao.EngineInstallDao
 import app.hydra.core.data.mapper.EngineInstallMapper
+import app.hydra.core.database.dao.EngineInstallDao
 import app.hydra.core.domain.repository.EngineRepository
 import app.hydra.core.model.EngineInstall
 import app.hydra.core.model.EngineModule
@@ -16,10 +16,6 @@ import app.hydra.core.model.SelfTestStep
 import app.hydra.core.model.UpdateInfo
 import app.hydra.engine.python.PythonBridge
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.io.File
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -29,6 +25,10 @@ import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import timber.log.Timber
+import java.io.File
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Engine version reporting, update checks, install and rollback (§43).

@@ -9,8 +9,6 @@ import app.hydra.core.model.MediaEntry
 import app.hydra.core.model.MediaInfo
 import app.hydra.core.model.SubtitleTrack
 import app.hydra.engine.python.PythonBridge
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -25,6 +23,8 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Resolves metadata through the bridge, or serves the demo catalogue while `demoMode` is on.

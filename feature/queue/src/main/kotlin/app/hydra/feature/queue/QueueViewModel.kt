@@ -14,10 +14,10 @@ import app.hydra.core.model.JobState
 import app.hydra.core.model.SettingsDefaults
 import app.hydra.core.ui.base.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Queue filter chips (§24.3). */
 public enum class QueueFilter {

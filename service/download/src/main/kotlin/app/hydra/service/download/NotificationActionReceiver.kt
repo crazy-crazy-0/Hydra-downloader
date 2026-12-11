@@ -7,13 +7,13 @@ import app.hydra.core.domain.repository.JobRepository
 import app.hydra.core.model.JobState
 import app.hydra.core.model.PauseReason
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import javax.inject.Inject
 
 /** Handles the notification actions from §49 through immutable PendingIntents. */
 @AndroidEntryPoint

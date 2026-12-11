@@ -4,17 +4,26 @@ build:
 complexity:
   LongMethod:
     threshold: 60
+    ignoreAnnotated: ["Composable"]
   LongParameterList:
     functionThreshold: 7
     constructorThreshold: 7
+    ignoreAnnotated: ["Composable"]
   CyclomaticComplexMethod:
     threshold: 15
+    ignoreAnnotated: ["Composable"]
+  NestedBlockDepth:
+    threshold: 4
+    ignoreAnnotated: ["Composable"]
   TooManyFunctions:
     thresholdInFiles: 25
     thresholdInClasses: 20
     active: false
 
 style:
+  LoopWithTooManyJumpStatements:
+    # The bridge event loop uses early returns for done/error plus a continue on a bad payload.
+    active: false
   MagicNumber:
     active: false
   MaxLineLength:

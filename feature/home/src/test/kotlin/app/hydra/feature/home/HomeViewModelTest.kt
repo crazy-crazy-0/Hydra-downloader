@@ -2,10 +2,10 @@ package app.hydra.feature.home
 
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
+import app.hydra.core.domain.repository.SettingsRepository
 import app.hydra.core.domain.usecase.ObserveQueueUseCase
 import app.hydra.core.domain.usecase.ObserveSettingsUseCase
 import app.hydra.core.domain.usecase.ResolveUseCase
-import app.hydra.core.domain.repository.SettingsRepository
 import app.hydra.core.model.HydraError
 import app.hydra.core.model.HydraResult
 import app.hydra.core.model.HydraSettings

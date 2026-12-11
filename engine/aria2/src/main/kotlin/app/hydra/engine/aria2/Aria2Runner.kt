@@ -6,11 +6,11 @@ import app.hydra.core.model.ErrorCode
 import app.hydra.core.model.HydraError
 import app.hydra.core.model.HydraResult
 import dagger.hilt.android.qualifiers.ApplicationContext
+import timber.log.Timber
 import java.io.File
 import java.security.SecureRandom
 import javax.inject.Inject
 import javax.inject.Singleton
-import timber.log.Timber
 
 /**
  * Starts and stops the bundled aria2 daemon (§41).

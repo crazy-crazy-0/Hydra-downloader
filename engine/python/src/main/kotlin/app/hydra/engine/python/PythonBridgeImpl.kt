@@ -8,8 +8,6 @@ import app.hydra.core.model.HydraError
 import app.hydra.core.model.HydraResult
 import app.hydra.core.model.SelfTestStep
 import com.chaquo.python.PyObject
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -18,6 +16,8 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Chaquopy-backed bridge (§38.1).

@@ -7,12 +7,12 @@ import app.hydra.core.model.ErrorCode
 import app.hydra.core.model.HydraError
 import app.hydra.core.model.HydraResult
 import dagger.hilt.android.qualifiers.ApplicationContext
-import java.io.File
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import timber.log.Timber
+import java.io.File
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /** Result of one FFmpeg/FFprobe invocation. */
 public data class ProcessResult(

@@ -25,12 +25,12 @@ import app.hydra.core.domain.usecase.ObserveJobUseCase
 import app.hydra.core.model.DownloadJob
 import app.hydra.core.ui.format.Formatters
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Detail for one job: state, format plan, output path and the log tail (§24.3). */
 @HiltViewModel

@@ -6,10 +6,10 @@ import androidx.work.Configuration
 import app.hydra.service.download.Notifier
 import app.hydra.service.download.di.WorkScheduler
 import dagger.hilt.android.HiltAndroidApp
+import timber.log.Timber
 import java.io.File
 import java.io.PrintWriter
 import javax.inject.Inject
-import timber.log.Timber
 
 /**
  * Application entry point (§17.1).

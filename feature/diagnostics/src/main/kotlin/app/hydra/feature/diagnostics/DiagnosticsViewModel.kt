@@ -10,9 +10,9 @@ import app.hydra.core.model.HydraResult
 import app.hydra.core.model.SelfTestStep
 import app.hydra.core.ui.base.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Diagnostics state. */
 public data class DiagnosticsUiState(

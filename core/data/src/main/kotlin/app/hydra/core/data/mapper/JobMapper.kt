@@ -1,9 +1,9 @@
 package app.hydra.core.data.mapper
 
+import app.hydra.core.data.serialization.DownloadRequestCodec
 import app.hydra.core.database.entity.JobEntity
 import app.hydra.core.model.DownloadJob
 import app.hydra.core.model.JobState
-import app.hydra.core.data.serialization.DownloadRequestCodec
 
 /** Maps between the persisted row and the domain model. Entities never leave this layer (§34). */
 public object JobMapper {

@@ -5,8 +5,6 @@ import app.hydra.core.model.ErrorAction
 import app.hydra.core.model.ErrorCode
 import app.hydra.core.model.HydraError
 import app.hydra.core.model.HydraResult
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -23,6 +21,8 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Minimal JSON-RPC client for the bundled aria2 process (§41).

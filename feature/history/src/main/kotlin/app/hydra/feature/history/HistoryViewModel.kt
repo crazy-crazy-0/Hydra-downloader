@@ -11,12 +11,12 @@ import app.hydra.core.model.HistorySort
 import app.hydra.core.model.HistoryStatus
 import app.hydra.core.ui.base.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** History state (the paged list is exposed separately). */
 public data class HistoryUiState(

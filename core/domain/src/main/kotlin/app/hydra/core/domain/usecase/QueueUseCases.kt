@@ -1,9 +1,9 @@
 package app.hydra.core.domain.usecase
 
+import app.hydra.core.domain.repository.JobRepository
 import app.hydra.core.model.DownloadJob
 import app.hydra.core.model.JobState
 import app.hydra.core.model.PauseReason
-import app.hydra.core.domain.repository.JobRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

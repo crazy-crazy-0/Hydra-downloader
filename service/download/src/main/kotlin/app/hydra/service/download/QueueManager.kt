@@ -5,8 +5,6 @@ import app.hydra.core.domain.repository.JobRepository
 import app.hydra.core.domain.repository.SettingsRepository
 import app.hydra.core.model.DownloadJob
 import app.hydra.core.model.JobState
-import javax.inject.Inject
-import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -18,6 +16,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import timber.log.Timber
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Keeps up to `maxParallel` jobs running (§46).

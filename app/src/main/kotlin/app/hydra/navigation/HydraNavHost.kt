@@ -22,34 +22,34 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navDeepLink
-import app.hydra.feature.diagnostics.DiagnosticsRoute as DiagnosticsScreen
 import app.hydra.feature.diagnostics.navigation.DiagnosticsRoute
-import app.hydra.feature.history.HistoryDetailRoute as HistoryDetailScreen
-import app.hydra.feature.history.HistoryRoute as HistoryScreen
 import app.hydra.feature.history.navigation.HistoryDetailRoute
 import app.hydra.feature.history.navigation.HistoryRoute
-import app.hydra.feature.home.HomeRoute as HomeScreen
 import app.hydra.feature.home.navigation.HomeRoute
-import app.hydra.feature.preview.PreviewRoute as PreviewScreen
 import app.hydra.feature.preview.navigation.PreviewRoute
-import app.hydra.feature.queue.JobDetailRoute as JobDetailScreen
-import app.hydra.feature.queue.QueueRoute as QueueScreen
 import app.hydra.feature.queue.navigation.JobDetailRoute
 import app.hydra.feature.queue.navigation.QueueRoute
-import app.hydra.feature.settings.AboutRoute as AboutScreen
-import app.hydra.feature.settings.AccountsRoute as AccountsScreen
-import app.hydra.feature.settings.AdvancedSettingsRoute as AdvancedScreen
-import app.hydra.feature.settings.DownloadOptionsRoute as DownloadOptionsScreen
-import app.hydra.feature.settings.SettingsRoute as SettingsScreen
-import app.hydra.feature.settings.StorageSettingsRoute as StorageScreen
 import app.hydra.feature.settings.navigation.AboutRoute
 import app.hydra.feature.settings.navigation.AccountsRoute
 import app.hydra.feature.settings.navigation.AdvancedSettingsRoute
 import app.hydra.feature.settings.navigation.DownloadOptionsRoute
 import app.hydra.feature.settings.navigation.SettingsRoute
 import app.hydra.feature.settings.navigation.StorageSettingsRoute
-import app.hydra.feature.updates.UpdatesRoute as UpdatesScreen
 import app.hydra.feature.updates.navigation.UpdatesRoute
+import app.hydra.feature.diagnostics.DiagnosticsRoute as DiagnosticsScreen
+import app.hydra.feature.history.HistoryDetailRoute as HistoryDetailScreen
+import app.hydra.feature.history.HistoryRoute as HistoryScreen
+import app.hydra.feature.home.HomeRoute as HomeScreen
+import app.hydra.feature.preview.PreviewRoute as PreviewScreen
+import app.hydra.feature.queue.JobDetailRoute as JobDetailScreen
+import app.hydra.feature.queue.QueueRoute as QueueScreen
+import app.hydra.feature.settings.AboutRoute as AboutScreen
+import app.hydra.feature.settings.AccountsRoute as AccountsScreen
+import app.hydra.feature.settings.AdvancedSettingsRoute as AdvancedScreen
+import app.hydra.feature.settings.DownloadOptionsRoute as DownloadOptionsScreen
+import app.hydra.feature.settings.SettingsRoute as SettingsScreen
+import app.hydra.feature.settings.StorageSettingsRoute as StorageScreen
+import app.hydra.feature.updates.UpdatesRoute as UpdatesScreen
 
 /** Tabs shown in the bottom bar (§21). */
 private enum class TopTab(val label: String, val icon: ImageVector, val route: Any) {

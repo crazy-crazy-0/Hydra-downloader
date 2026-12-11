@@ -11,9 +11,9 @@ import androidx.core.app.NotificationManagerCompat
 import app.hydra.core.model.DownloadJob
 import app.hydra.core.ui.format.Formatters
 import dagger.hilt.android.qualifiers.ApplicationContext
+import timber.log.Timber
 import javax.inject.Inject
 import javax.inject.Singleton
-import timber.log.Timber
 
 /**
  * Notification channels and the ongoing download notification (§49).

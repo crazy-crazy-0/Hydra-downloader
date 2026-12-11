@@ -7,10 +7,10 @@ import app.hydra.core.model.HydraSettings
 import app.hydra.core.model.ThemeMode
 import app.hydra.core.ui.base.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 /** Settings state. */
 public data class SettingsUiState(
