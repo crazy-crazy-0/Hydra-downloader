@@ -15,7 +15,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.hydra.core.designsystem.component.HydraTopBar
 import app.hydra.core.designsystem.component.SettingLinkRow
-import app.hydra.core.designsystem.component.SettingSliderRow
+import app.hydra.core.designsystem.component.SettingStepperRow
 import app.hydra.core.designsystem.component.SettingSwitchRow
 import app.hydra.core.designsystem.theme.HydraSpacing
 import app.hydra.core.model.NetworkPolicy
@@ -115,10 +115,6 @@ public fun StorageSettingsRoute(
     }
 }
 
-/** Slider bounds for the parallelism setting. */
-private val PARALLEL_RANGE: ClosedFloatingPointRange<Float> =
-    SettingsDefaults.MAX_PARALLEL_RANGE.first.toFloat()..SettingsDefaults.MAX_PARALLEL_RANGE.last.toFloat()
-
 /** Download options: parallelism, retries, network policy (§24.5). */
 @Composable
 public fun DownloadOptionsRoute(
@@ -134,24 +130,22 @@ public fun DownloadOptionsRoute(
                     .padding(padding)
                     .verticalScroll(rememberScrollState()),
         ) {
-            SettingSliderRow(
+            SettingStepperRow(
                 title = "Parallel downloads",
                 valueLabel = state.settings.maxParallel.toString(),
-                value = state.settings.maxParallel.toFloat(),
-                range = PARALLEL_RANGE,
-                steps = SettingsDefaults.MAX_PARALLEL_RANGE.last - SettingsDefaults.MAX_PARALLEL_RANGE.first - 1,
+                value = state.settings.maxParallel,
+                range = SettingsDefaults.MAX_PARALLEL_RANGE,
                 onValueChange = { value ->
-                    viewModel.onEvent(SettingsEvent.Update { it.copy(maxParallel = value.toInt()) })
+                    viewModel.onEvent(SettingsEvent.Update { it.copy(maxParallel = value) })
                 },
             )
-            SettingSliderRow(
+            SettingStepperRow(
                 title = "Retries",
                 valueLabel = state.settings.retries.toString(),
-                value = state.settings.retries.toFloat(),
-                range = 0f..10f,
-                steps = 9,
+                value = state.settings.retries,
+                range = 0..10,
                 onValueChange = { value ->
-                    viewModel.onEvent(SettingsEvent.Update { it.copy(retries = value.toInt()) })
+                    viewModel.onEvent(SettingsEvent.Update { it.copy(retries = value) })
                 },
             )
             SettingSwitchRow(

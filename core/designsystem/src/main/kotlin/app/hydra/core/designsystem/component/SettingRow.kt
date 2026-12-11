@@ -10,9 +10,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -81,19 +81,29 @@ public fun SettingSwitchRow(
     }
 }
 
-/** A numeric setting rendered as a discrete slider. */
+/**
+ * A small-integer setting rendered as a stepper.
+ *
+ * A slider was the obvious control, but every setting here has five or fewer positions, where
+ * tapping +/- is more precise than dragging, and it keeps the row usable with TalkBack.
+ */
 @Composable
-public fun SettingSliderRow(
+public fun SettingStepperRow(
     title: String,
     valueLabel: String,
-    value: Float,
-    range: ClosedFloatingPointRange<Float>,
-    steps: Int,
-    onValueChange: (Float) -> Unit,
+    value: Int,
+    range: IntRange,
+    onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm)) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(HydraSpacing.sm),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = valueLabel,
@@ -101,6 +111,17 @@ public fun SettingSliderRow(
                 color = MaterialTheme.colorScheme.primary,
             )
         }
-        Slider(value = value, onValueChange = onValueChange, valueRange = range, steps = steps)
+        TextButton(
+            onClick = { onValueChange((value - 1).coerceIn(range)) },
+            enabled = value > range.first,
+        ) {
+            Text(text = "\u2212", style = MaterialTheme.typography.titleMedium)
+        }
+        TextButton(
+            onClick = { onValueChange((value + 1).coerceIn(range)) },
+            enabled = value < range.last,
+        ) {
+            Text(text = "+", style = MaterialTheme.typography.titleMedium)
+        }
     }
 }

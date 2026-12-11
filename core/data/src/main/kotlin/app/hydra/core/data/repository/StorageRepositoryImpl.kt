@@ -146,7 +146,7 @@ public class StorageRepositoryImpl
                         .fromTreeUri(context, treeUri)
                         ?.createFile(mimeType, displayName)
                         ?: error("SAF tree is not writable")
-                context.contentResolver.openOutputStream(docUri)?.use { out ->
+                context.contentResolver.openOutputStream(docUri.uri)?.use { out ->
                     source.inputStream().use { input -> input.copyTo(out, DEFAULT_BUFFER_SIZE) }
                 } ?: error("No output stream for $docUri")
                 HydraResult.Success(docUri.toString())

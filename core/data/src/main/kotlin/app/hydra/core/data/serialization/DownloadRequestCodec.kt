@@ -24,7 +24,7 @@ public object DownloadRequestCodec {
         url: String,
     ): DownloadRequest =
         runCatching {
-            Record.toDomain(json.decodeFromString(Record.serializer(), raw))
+            json.decodeFromString(Record.serializer(), raw).toDomain()
         }.getOrElse { DownloadRequest(url = url, preset = Preset.BEST) }
 
     @kotlinx.serialization.Serializable
