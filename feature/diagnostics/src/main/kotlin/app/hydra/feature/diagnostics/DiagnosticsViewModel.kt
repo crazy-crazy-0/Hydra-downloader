@@ -50,7 +50,8 @@ public class DiagnosticsViewModel
     ) : MviViewModel<DiagnosticsUiState, DiagnosticsEvent, DiagnosticsEffect>(DiagnosticsUiState()) {
         init {
             viewModelScope.launch {
-                reduce { copy(demoMode = observeSettings().first().demoMode) }
+                val settings = observeSettings().first()
+                reduce { copy(demoMode = settings.demoMode) }
             }
             refresh()
         }

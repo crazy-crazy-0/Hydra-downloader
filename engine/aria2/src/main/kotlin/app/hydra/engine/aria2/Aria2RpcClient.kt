@@ -73,7 +73,7 @@ public class Aria2RpcClient
             ) { result ->
                 val obj = result.jsonObject
                 Aria2Status(
-                    gid = obj.string("gid"),
+                    gid = obj.string("gid").orEmpty(),
                     status = obj.string("status") ?: "unknown",
                     completedBytes = obj.string("completedLength")?.toLongOrNull() ?: 0L,
                     totalBytes = obj.string("totalLength")?.toLongOrNull(),
