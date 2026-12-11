@@ -39,6 +39,14 @@ jobs:
       - name: Assemble debug
         run: gradle assembleFullDebug --stacktrace
 
+      - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydra-debug-apk
+          path: app/build/outputs/apk/full/debug/*.apk
+          if-no-files-found: error
+
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
