@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hydra</string>
+    <string name="action_analyze">Analyze</string>
+    <string name="action_download">Download</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="label_media_link">Media link</string>
+    <string name="label_home">Home</string>
+    <string name="label_queue">Queue</string>
+    <string name="label_history">History</string>
+    <string name="label_settings">Settings</string>
+    <string name="empty_home">Paste a link to get started.</string>
+    <string name="empty_queue">Nothing in the queue.</string>
+    <string name="empty_history">Completed and failed downloads are archived here.</string>
+    <string name="legal_notice">You are responsible for complying with copyright law and with the terms of the sites you download from.</string>
+</resources>

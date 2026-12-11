@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- §17.2: cleartext is off by default. "Allow HTTP" in Advanced opts a job into a plain-HTTP
+     request through the engine's proxy setting, never by relaxing this config. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

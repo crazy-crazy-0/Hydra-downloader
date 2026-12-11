@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings and history may be backed up; cookies, logs and crash records may not (§69). -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="hydra.db" />
+    <exclude domain="file" path="vault/" />
+    <exclude domain="file" path="logs/" />
+    <exclude domain="file" path="crash/" />
+    <exclude domain="file" path="engines/" />
+</full-backup-content>
