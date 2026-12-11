@@ -24,6 +24,16 @@ Chaquopy needs a local CPython **3.11** only if you add build-time pip packages
 (`chaquopy.defaultConfig.buildPython`). The default build ships no pip packages: yt-dlp is installed
 into `filesDir/engines/` at runtime by the Update Center (§37).
 
+## Install a debug build
+
+```bash
+adb install -r app-full-debug.apk     # or copy it to the device and tap it
+```
+
+CI publishes `app-full-debug.apk` on every green run of **Android CI** (Actions → the run →
+Artifacts → `hydra-debug-apk`). It is debug-signed by AGP, ~67 MB because it carries CPython and
+three ABIs, and it starts in demo mode so the UI works before yt-dlp is installed.
+
 ## Module map
 
 | Module | Contents |
