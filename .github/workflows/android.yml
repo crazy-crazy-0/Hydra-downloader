@@ -81,7 +81,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          asset="hydra-${TAG}-debug.apk"
+          asset="hydra-${TAG}.apk"
           mv dist/app-full-debug.apk "$asset"
           cat > notes.md <<EOF
           Debug build of Hydra Downloader from tag \`${TAG}\`.
