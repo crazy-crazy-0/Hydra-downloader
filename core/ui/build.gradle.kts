@@ -49,6 +49,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.timber)
+    testImplementation(libs.junit)
+    testImplementation(libs.truth)
     implementation(project(":core:designsystem"))
     implementation(project(":core:model"))
 }

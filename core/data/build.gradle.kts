@@ -54,4 +54,6 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:common"))
     testImplementation(project(":core:testing"))
+    testImplementation(libs.junit)
+    testImplementation(libs.truth)
 }

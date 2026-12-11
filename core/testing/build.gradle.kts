@@ -36,9 +36,11 @@ kotlin {
 }
 
 dependencies {
-    testImplementation(libs.kotlinx.coroutines.test)
+    // JUnit and the test dispatcher are part of this library's public API: consuming modules
+    // compile against MainDispatcherRule and the fakes.
+    api(libs.kotlinx.coroutines.test)
+    api(libs.junit)
     implementation(libs.kotlinx.coroutines.core)
-    testImplementation(libs.junit)
     testImplementation(libs.truth)
     testImplementation(libs.turbine)
     testImplementation(libs.mockk)
