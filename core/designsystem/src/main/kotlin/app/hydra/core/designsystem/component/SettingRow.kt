@@ -97,9 +97,10 @@ public fun SettingStepperRow(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(HydraSpacing.sm),
     ) {
