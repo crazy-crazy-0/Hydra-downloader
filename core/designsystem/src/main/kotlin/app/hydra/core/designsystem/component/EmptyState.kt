@@ -26,9 +26,10 @@ public fun EmptyState(
     onAction: (() -> Unit)? = null,
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(HydraSpacing.xl),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(HydraSpacing.xl),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(HydraSpacing.sm),
     ) {

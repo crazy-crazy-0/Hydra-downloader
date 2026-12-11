@@ -6,7 +6,6 @@ import java.util.Base64
 
 /** Integrity checks applied before anything is installed (§43, §69). */
 public object ManifestVerifier {
-
     /** SHA-256 of [file] as lower-case hex. */
     public fun sha256(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")
@@ -22,7 +21,10 @@ public object ManifestVerifier {
     }
 
     /** Constant-time comparison of the expected digest and the computed one. */
-    public fun matches(expectedHex: String, actualHex: String): Boolean =
+    public fun matches(
+        expectedHex: String,
+        actualHex: String,
+    ): Boolean =
         MessageDigest.isEqual(
             expectedHex.lowercase().toByteArray(Charsets.UTF_8),
             actualHex.lowercase().toByteArray(Charsets.UTF_8),
@@ -34,17 +36,25 @@ public object ManifestVerifier {
      * When no key is compiled in (the default for a source build) the check is skipped and the
      * caller is told so, rather than pretending the manifest is trusted.
      */
-    public fun verifySignature(payload: ByteArray, signatureBase64: String?, publicKeyPem: String?): Boolean {
+    public fun verifySignature(
+        payload: ByteArray,
+        signatureBase64: String?,
+        publicKeyPem: String?,
+    ): Boolean {
         if (publicKeyPem.isNullOrBlank() || signatureBase64.isNullOrBlank()) return false
         return runCatching {
-            val keyBytes = Base64.getDecoder().decode(
-                publicKeyPem
-                    .replace("-----BEGIN PUBLIC KEY-----", "")
-                    .replace("-----END PUBLIC KEY-----", "")
-                    .replace("\\s".toRegex(), ""),
-            )
+            val keyBytes =
+                Base64.getDecoder().decode(
+                    publicKeyPem
+                        .replace("-----BEGIN PUBLIC KEY-----", "")
+                        .replace("-----END PUBLIC KEY-----", "")
+                        .replace("\\s".toRegex(), ""),
+                )
             val keySpec = java.security.spec.X509EncodedKeySpec(keyBytes)
-            val key = java.security.KeyFactory.getInstance("RSA").generatePublic(keySpec)
+            val key =
+                java.security.KeyFactory
+                    .getInstance("RSA")
+                    .generatePublic(keySpec)
             val verifier = java.security.Signature.getInstance("SHA256withRSA")
             verifier.initVerify(key)
             verifier.update(payload)

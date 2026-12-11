@@ -39,12 +39,13 @@ public fun UrlInputField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        modifier = modifier
-            .fillMaxWidth()
-            .semantics {
-                contentDescription = "Media link"
-                if (isLoading) stateDescription = "Analyzing"
-            },
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .semantics {
+                    contentDescription = "Media link"
+                    if (isLoading) stateDescription = "Analyzing"
+                },
         enabled = enabled && !isLoading,
         label = { Text("Media link") },
         placeholder = { Text("Paste a video or playlist link") },

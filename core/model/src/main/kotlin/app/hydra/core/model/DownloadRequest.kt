@@ -52,11 +52,12 @@ public data class DownloadRequest(
 ) {
     /** yt-dlp `format` string implied by the preset, unless an explicit selector is set. */
     public val effectiveFormatSelector: String
-        get() = formatSelector ?: when (preset) {
-            Preset.BEST -> "bv*+ba/b"
-            Preset.P1080 -> "bv*[height<=1080]+ba/b[height<=1080]"
-            Preset.P720 -> "bv*[height<=720]+ba/b[height<=720]"
-            Preset.MP3, Preset.AUDIO_BEST -> "ba/b"
-            Preset.CUSTOM -> "bv*+ba/b"
-        }
+        get() =
+            formatSelector ?: when (preset) {
+                Preset.BEST -> "bv*+ba/b"
+                Preset.P1080 -> "bv*[height<=1080]+ba/b[height<=1080]"
+                Preset.P720 -> "bv*[height<=720]+ba/b[height<=720]"
+                Preset.MP3, Preset.AUDIO_BEST -> "ba/b"
+                Preset.CUSTOM -> "bv*+ba/b"
+            }
 }

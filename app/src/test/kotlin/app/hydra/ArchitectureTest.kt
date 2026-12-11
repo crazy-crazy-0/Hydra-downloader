@@ -10,17 +10,18 @@ import org.junit.Test
  * These run as a unit test in `:app`, which can see every module's sources through the build.
  */
 class ArchitectureTest {
-
     @Test
     fun `domain has no android imports`() {
-        Konsist.scopeFromModule("core/domain")
+        Konsist
+            .scopeFromModule("core/domain")
             .files
             .assertTrue { file -> file.imports.none { it.name.startsWith("android.") } }
     }
 
     @Test
     fun `only the python engine references chaquopy`() {
-        Konsist.scopeFromProject()
+        Konsist
+            .scopeFromProject()
             .files
             .filterNot { it.path.contains("engine/python") }
             .assertTrue { file -> file.imports.none { it.name.startsWith("com.chaquo.python") } }
@@ -28,7 +29,8 @@ class ArchitectureTest {
 
     @Test
     fun `view models are hilt view models`() {
-        Konsist.scopeFromProject()
+        Konsist
+            .scopeFromProject()
             .classes()
             .withNameEndingWith("ViewModel")
             .filterNot { it.name == "MviViewModel" }

@@ -12,7 +12,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public abstract class YtDlpEngineModule {
-
     @Binds
     @Singleton
     public abstract fun bindMediaRepository(impl: YtDlpMediaRepository): MediaRepository

@@ -24,23 +24,26 @@ public fun ProgressBarSegmented(
     contentDescription: String = "Download progress",
 ) {
     Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .semantics { this.contentDescription = contentDescription },
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .semantics { this.contentDescription = contentDescription },
     ) {
         if (fraction == null) {
             LinearProgressIndicator(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(HydraSizes.progressHeight),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(HydraSizes.progressHeight),
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
             )
         } else {
             LinearProgressIndicator(
                 progress = { fraction.coerceIn(0f, 1f) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(HydraSizes.progressHeight),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(HydraSizes.progressHeight),
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
             )
         }

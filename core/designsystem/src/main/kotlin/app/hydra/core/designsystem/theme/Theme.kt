@@ -14,55 +14,58 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import app.hydra.core.model.ThemeMode
 
-private val LightScheme = lightColorScheme(
-    primary = HydraTeal,
-    onPrimary = Color.White,
-    primaryContainer = HydraTealContainer,
-    onPrimaryContainer = Color(0xFF002021),
-    secondary = HydraAmber,
-    onSecondary = Color.White,
-    secondaryContainer = HydraAmberContainer,
-    onSecondaryContainer = Color(0xFF271900),
-    error = HydraError,
-    onError = Color.White,
-    errorContainer = HydraErrorContainer,
-    onErrorContainer = Color(0xFF410002),
-    background = HydraSurface,
-    onBackground = HydraOnSurface,
-    surface = HydraSurface,
-    onSurface = HydraOnSurface,
-    surfaceVariant = HydraSurfaceVariant,
-    onSurfaceVariant = HydraOnSurfaceVariant,
-    outline = HydraOutline,
-)
+private val LightScheme =
+    lightColorScheme(
+        primary = HydraTeal,
+        onPrimary = Color.White,
+        primaryContainer = HydraTealContainer,
+        onPrimaryContainer = Color(0xFF002021),
+        secondary = HydraAmber,
+        onSecondary = Color.White,
+        secondaryContainer = HydraAmberContainer,
+        onSecondaryContainer = Color(0xFF271900),
+        error = HydraError,
+        onError = Color.White,
+        errorContainer = HydraErrorContainer,
+        onErrorContainer = Color(0xFF410002),
+        background = HydraSurface,
+        onBackground = HydraOnSurface,
+        surface = HydraSurface,
+        onSurface = HydraOnSurface,
+        surfaceVariant = HydraSurfaceVariant,
+        onSurfaceVariant = HydraOnSurfaceVariant,
+        outline = HydraOutline,
+    )
 
-private val DarkScheme = darkColorScheme(
-    primary = HydraTealDark,
-    onPrimary = Color(0xFF00363A),
-    primaryContainer = HydraTealContainerDark,
-    onPrimaryContainer = HydraTealContainer,
-    secondary = HydraAmberDark,
-    onSecondary = Color(0xFF412D00),
-    secondaryContainer = HydraAmberContainerDark,
-    onSecondaryContainer = HydraAmberContainer,
-    error = HydraErrorDark,
-    onError = Color(0xFF690005),
-    errorContainer = HydraErrorContainerDark,
-    onErrorContainer = HydraErrorContainer,
-    background = HydraSurfaceDark,
-    onBackground = HydraOnSurfaceDark,
-    surface = HydraSurfaceDark,
-    onSurface = HydraOnSurfaceDark,
-    surfaceVariant = HydraSurfaceVariantDark,
-    onSurfaceVariant = HydraOnSurfaceVariantDark,
-    outline = HydraOutlineDark,
-)
+private val DarkScheme =
+    darkColorScheme(
+        primary = HydraTealDark,
+        onPrimary = Color(0xFF00363A),
+        primaryContainer = HydraTealContainerDark,
+        onPrimaryContainer = HydraTealContainer,
+        secondary = HydraAmberDark,
+        onSecondary = Color(0xFF412D00),
+        secondaryContainer = HydraAmberContainerDark,
+        onSecondaryContainer = HydraAmberContainer,
+        error = HydraErrorDark,
+        onError = Color(0xFF690005),
+        errorContainer = HydraErrorContainerDark,
+        onErrorContainer = HydraErrorContainer,
+        background = HydraSurfaceDark,
+        onBackground = HydraOnSurfaceDark,
+        surface = HydraSurfaceDark,
+        onSurface = HydraOnSurfaceDark,
+        surfaceVariant = HydraSurfaceVariantDark,
+        onSurfaceVariant = HydraOnSurfaceVariantDark,
+        outline = HydraOutlineDark,
+    )
 
-private val AmoledScheme = DarkScheme.copy(
-    background = HydraBlack,
-    surface = HydraBlack,
-    surfaceVariant = Color(0xFF111414),
-)
+private val AmoledScheme =
+    DarkScheme.copy(
+        background = HydraBlack,
+        surface = HydraBlack,
+        surfaceVariant = Color(0xFF111414),
+    )
 
 /** True when motion should be suppressed (§30, accessibility). */
 public val LocalReduceMotion = staticCompositionLocalOf { false }
@@ -79,20 +82,35 @@ public fun HydraTheme(
     reduceMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val dark = when (themeMode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK, ThemeMode.AMOLED -> true
-    }
+    val dark =
+        when (themeMode) {
+            ThemeMode.SYSTEM -> isSystemInDarkTheme()
+            ThemeMode.LIGHT -> false
+            ThemeMode.DARK, ThemeMode.AMOLED -> true
+        }
     val context = LocalContext.current
-    val scheme = when {
-        themeMode == ThemeMode.AMOLED -> AmoledScheme
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && dark ->
-            dynamicDarkColorScheme(context)
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> dynamicLightColorScheme(context)
-        dark -> DarkScheme
-        else -> LightScheme
-    }
+    val scheme =
+        when {
+            themeMode == ThemeMode.AMOLED -> {
+                AmoledScheme
+            }
+
+            dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && dark -> {
+                dynamicDarkColorScheme(context)
+            }
+
+            dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                dynamicLightColorScheme(context)
+            }
+
+            dark -> {
+                DarkScheme
+            }
+
+            else -> {
+                LightScheme
+            }
+        }
     CompositionLocalProvider(LocalReduceMotion provides reduceMotion) {
         MaterialTheme(
             colorScheme = scheme,

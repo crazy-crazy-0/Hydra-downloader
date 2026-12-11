@@ -52,7 +52,11 @@ import app.hydra.feature.settings.StorageSettingsRoute as StorageScreen
 import app.hydra.feature.updates.UpdatesRoute as UpdatesScreen
 
 /** Tabs shown in the bottom bar (§21). */
-private enum class TopTab(val label: String, val icon: ImageVector, val route: Any) {
+private enum class TopTab(
+    val label: String,
+    val icon: ImageVector,
+    val route: Any,
+) {
     HOME("Home", Icons.Default.Home, HomeRoute),
     QUEUE("Queue", Icons.Default.PlaylistPlay, QueueRoute),
     HISTORY("History", Icons.Default.History, HistoryRoute),
@@ -74,12 +78,13 @@ public fun HydraNavHost(initialUrl: String? = null) {
         bottomBar = {
             NavigationBar {
                 TopTab.entries.forEach { tab ->
-                    val selected = when (tab) {
-                        TopTab.HOME -> currentDestination?.hasRoute(HomeRoute::class) == true
-                        TopTab.QUEUE -> currentDestination?.hasRoute(QueueRoute::class) == true
-                        TopTab.HISTORY -> currentDestination?.hasRoute(HistoryRoute::class) == true
-                        TopTab.SETTINGS -> currentDestination?.hasRoute(SettingsRoute::class) == true
-                    }
+                    val selected =
+                        when (tab) {
+                            TopTab.HOME -> currentDestination?.hasRoute(HomeRoute::class) == true
+                            TopTab.QUEUE -> currentDestination?.hasRoute(QueueRoute::class) == true
+                            TopTab.HISTORY -> currentDestination?.hasRoute(HistoryRoute::class) == true
+                            TopTab.SETTINGS -> currentDestination?.hasRoute(SettingsRoute::class) == true
+                        }
                     NavigationBarItem(
                         selected = selected,
                         onClick = {

@@ -42,9 +42,14 @@ import app.hydra.core.database.entity.ResolveCacheEntity
 @TypeConverters(Converters::class)
 public abstract class HydraDatabase : RoomDatabase() {
     public abstract fun jobDao(): JobDao
+
     public abstract fun jobEventDao(): JobEventDao
+
     public abstract fun historyDao(): HistoryDao
+
     public abstract fun resolveCacheDao(): ResolveCacheDao
+
     public abstract fun cookieDomainDao(): CookieDomainDao
+
     public abstract fun engineInstallDao(): EngineInstallDao
 }

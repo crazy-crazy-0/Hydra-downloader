@@ -18,32 +18,45 @@ import javax.inject.Inject
 /** Handles the notification actions from §49 through immutable PendingIntents. */
 @AndroidEntryPoint
 public class NotificationActionReceiver : BroadcastReceiver() {
-
     @Inject
     public lateinit var jobRepository: JobRepository
 
-    override fun onReceive(context: Context, intent: Intent) {
+    override fun onReceive(
+        context: Context,
+        intent: Intent,
+    ) {
         val pending = goAsync()
         val jobId = intent.getLongExtra(Notifier.EXTRA_JOB_ID, -1L)
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 when (intent.action) {
-                    Notifier.ACTION_PAUSE_ALL -> jobRepository.observeAll().first().forEach { job ->
-                        if (job.state.isActive || job.state == JobState.QUEUED) {
-                            jobRepository.updateState(job.id, JobState.PAUSED, PauseReason.USER)
+                    Notifier.ACTION_PAUSE_ALL -> {
+                        jobRepository.observeAll().first().forEach { job ->
+                            if (job.state.isActive || job.state == JobState.QUEUED) {
+                                jobRepository.updateState(job.id, JobState.PAUSED, PauseReason.USER)
+                            }
                         }
                     }
-                    Notifier.ACTION_CANCEL_ALL -> jobRepository.observeAll().first().forEach { job ->
-                        if (!job.state.isTerminal) {
-                            jobRepository.updateState(job.id, JobState.CANCELLED, null)
+
+                    Notifier.ACTION_CANCEL_ALL -> {
+                        jobRepository.observeAll().first().forEach { job ->
+                            if (!job.state.isTerminal) {
+                                jobRepository.updateState(job.id, JobState.CANCELLED, null)
+                            }
                         }
                     }
-                    Notifier.ACTION_RETRY -> if (jobId > 0) {
-                        jobRepository.incrementRetry(jobId)
-                        jobRepository.updateState(jobId, JobState.QUEUED, null)
-                        DownloadService.start(context)
+
+                    Notifier.ACTION_RETRY -> {
+                        if (jobId > 0) {
+                            jobRepository.incrementRetry(jobId)
+                            jobRepository.updateState(jobId, JobState.QUEUED, null)
+                            DownloadService.start(context)
+                        }
                     }
-                    else -> Timber.w("Unknown notification action %s", intent.action)
+
+                    else -> {
+                        Timber.w("Unknown notification action %s", intent.action)
+                    }
                 }
             } catch (throwable: Throwable) {
                 Timber.e(throwable, "Notification action failed")

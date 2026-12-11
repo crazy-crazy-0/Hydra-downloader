@@ -7,7 +7,6 @@ import org.junit.Test
 
 /** §62 error mapping. */
 class ErrorClassifierTest {
-
     @Test
     fun `403 offers an engine update`() {
         val error = ErrorClassifier.classify(null, "ERROR: unable to download video data: HTTP Error 403: Forbidden")

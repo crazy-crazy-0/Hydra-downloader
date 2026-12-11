@@ -30,19 +30,21 @@ import javax.inject.Inject
 
 /** One archived download (§24.4). */
 @HiltViewModel
-public class HistoryDetailViewModel @Inject constructor(
-    observeHistoryItem: ObserveHistoryItemUseCase,
-    savedStateHandle: SavedStateHandle,
-) : ViewModel() {
+public class HistoryDetailViewModel
+    @Inject
+    constructor(
+        observeHistoryItem: ObserveHistoryItemUseCase,
+        savedStateHandle: SavedStateHandle,
+    ) : ViewModel() {
+        private val id: Long = savedStateHandle.get<Long>("id") ?: 0L
 
-    private val id: Long = savedStateHandle.get<Long>("id") ?: 0L
-
-    public val item: StateFlow<HistoryItem?> = observeHistoryItem(id).stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = null,
-    )
-}
+        public val item: StateFlow<HistoryItem?> =
+            observeHistoryItem(id).stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = null,
+            )
+    }
 
 /** Detail for one archived download: original URL, format, engines and full options JSON. */
 @Composable
@@ -53,11 +55,12 @@ public fun HistoryDetailRoute(
     val item by viewModel.item.collectAsStateWithLifecycle()
     Scaffold(topBar = { HydraTopBar(title = "Download details", onBack = onBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(HydraSpacing.lg),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(HydraSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(HydraSpacing.sm),
         ) {
             val current = item
@@ -84,7 +87,10 @@ public fun HistoryDetailRoute(
 }
 
 @Composable
-private fun DetailRow(label: String, value: String) {
+private fun DetailRow(
+    label: String,
+    value: String,
+) {
     Column {
         Text(
             text = label,

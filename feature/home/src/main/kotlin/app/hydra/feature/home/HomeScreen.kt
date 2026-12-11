@@ -88,9 +88,10 @@ public fun HomeScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding),
             contentPadding = PaddingValues(bottom = HydraSpacing.xxl),
             verticalArrangement = Arrangement.spacedBy(HydraSpacing.sm),
         ) {
@@ -124,9 +125,10 @@ public fun HomeScreen(
                     ) {
                         if (state.isResolving) {
                             CircularProgressIndicator(
-                                modifier = Modifier
-                                    .padding(end = HydraSpacing.sm)
-                                    .size(16.dp),
+                                modifier =
+                                    Modifier
+                                        .padding(end = HydraSpacing.sm)
+                                        .size(16.dp),
                                 strokeWidth = 2.dp,
                             )
                         }
@@ -167,8 +169,9 @@ public fun HomeScreen(
             items(state.active, key = { it.id }) { job ->
                 DownloadItemCard(
                     job = job,
-                    subtitle = "${Formatters.percent(job.progressBytes, job.totalBytes)} · " +
-                        Formatters.speed(job.speedBps),
+                    subtitle =
+                        "${Formatters.percent(job.progressBytes, job.totalBytes)} · " +
+                            Formatters.speed(job.speedBps),
                     onClick = onOpenQueue,
                     onToggle = onOpenQueue,
                     modifier = Modifier.padding(horizontal = HydraSpacing.lg),
@@ -191,11 +194,12 @@ public fun HomeScreen(
     }
 }
 
-private fun Preset.label(): String = when (this) {
-    Preset.BEST -> "Best"
-    Preset.P1080 -> "1080p"
-    Preset.P720 -> "720p"
-    Preset.MP3 -> "MP3"
-    Preset.AUDIO_BEST -> "Audio best"
-    Preset.CUSTOM -> "Custom"
-}
+private fun Preset.label(): String =
+    when (this) {
+        Preset.BEST -> "Best"
+        Preset.P1080 -> "1080p"
+        Preset.P720 -> "720p"
+        Preset.MP3 -> "MP3"
+        Preset.AUDIO_BEST -> "Audio best"
+        Preset.CUSTOM -> "Custom"
+    }

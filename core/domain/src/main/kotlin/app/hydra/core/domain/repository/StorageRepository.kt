@@ -7,8 +7,11 @@ import java.io.File
 /** Publishing finished files to MediaStore or a SAF tree (§50). */
 public interface StorageRepository {
     public suspend fun defaultVideoDestination(): Destination
+
     public suspend fun defaultAudioDestination(): Destination
+
     public suspend fun freeBytes(destination: Destination?): Long
+
     public suspend fun publish(
         source: File,
         displayName: String,

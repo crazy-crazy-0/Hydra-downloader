@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 /** Vault index for cookie sets (§55). */
 @Dao
 public interface CookieDomainDao {
-
     @Query("SELECT * FROM cookie_domains ORDER BY domain ASC")
     public fun all(): Flow<List<CookieDomainEntity>>
 

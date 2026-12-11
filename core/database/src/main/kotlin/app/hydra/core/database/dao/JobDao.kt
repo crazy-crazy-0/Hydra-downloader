@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.Flow
 /** Job queue persistence (§55). Progress writes are throttled by the caller to one per 2 s. */
 @Dao
 public interface JobDao {
-
     @Query("SELECT * FROM jobs ORDER BY priority DESC, createdAt ASC")
     public fun observeAll(): Flow<List<JobEntity>>
 
@@ -41,7 +40,12 @@ public interface JobDao {
     @Query(
         "UPDATE jobs SET state = :state, pauseReason = :reason, updatedAt = :timestamp WHERE id = :id",
     )
-    public suspend fun updateState(id: Long, state: JobState, reason: PauseReason?, timestamp: Long)
+    public suspend fun updateState(
+        id: Long,
+        state: JobState,
+        reason: PauseReason?,
+        timestamp: Long,
+    )
 
     @Query(
         "UPDATE jobs SET progressBytes = :bytes, totalBytes = :total, speedBps = :speed, " +
@@ -57,16 +61,28 @@ public interface JobDao {
     )
 
     @Query("UPDATE jobs SET title = :title, thumbnailUrl = :thumbnailUrl WHERE id = :id")
-    public suspend fun updateTitle(id: Long, title: String, thumbnailUrl: String?)
+    public suspend fun updateTitle(
+        id: Long,
+        title: String,
+        thumbnailUrl: String?,
+    )
 
     @Query("UPDATE jobs SET retryCount = retryCount + 1 WHERE id = :id")
     public suspend fun incrementRetry(id: Long)
 
     @Query("UPDATE jobs SET errorCode = :code, updatedAt = :timestamp WHERE id = :id")
-    public suspend fun updateError(id: Long, code: ErrorCode?, timestamp: Long)
+    public suspend fun updateError(
+        id: Long,
+        code: ErrorCode?,
+        timestamp: Long,
+    )
 
     @Query("UPDATE jobs SET stage = :stage, updatedAt = :timestamp WHERE id = :id")
-    public suspend fun updateStage(id: Long, stage: String?, timestamp: Long)
+    public suspend fun updateStage(
+        id: Long,
+        stage: String?,
+        timestamp: Long,
+    )
 
     @Query("DELETE FROM jobs WHERE id IN (:ids)")
     public suspend fun delete(ids: List<Long>)
@@ -75,7 +91,10 @@ public interface JobDao {
     public suspend fun clearFinished()
 
     @Query("UPDATE jobs SET priority = :priority WHERE id = :id")
-    public suspend fun updatePriority(id: Long, priority: Int)
+    public suspend fun updatePriority(
+        id: Long,
+        priority: Int,
+    )
 
     /** Applies a new queue order in one transaction so observers never see a partial reorder. */
     @Transaction

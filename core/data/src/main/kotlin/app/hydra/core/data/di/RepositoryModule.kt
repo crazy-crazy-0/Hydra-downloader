@@ -25,7 +25,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public abstract class RepositoryModule {
-
     @Binds
     @Singleton
     public abstract fun bindJobRepository(impl: JobRepositoryImpl): JobRepository

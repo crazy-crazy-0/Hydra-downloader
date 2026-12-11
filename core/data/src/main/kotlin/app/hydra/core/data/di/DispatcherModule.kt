@@ -18,7 +18,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public object DispatcherModule {
-
     @Provides
     @IoDispatcher
     public fun provideIoDispatcher(): CoroutineDispatcher = Dispatchers.IO
@@ -32,16 +31,18 @@ public object DispatcherModule {
     @Singleton
     @PythonDispatcher
     public fun providePythonDispatcher(): CoroutineDispatcher =
-        Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "hydra-python").apply { isDaemon = true }
-        }.asCoroutineDispatcher()
+        Executors
+            .newSingleThreadExecutor { runnable ->
+                Thread(runnable, "hydra-python").apply { isDaemon = true }
+            }.asCoroutineDispatcher()
 
     /** Serialises queue mutations so the ordering never interleaves (§46). */
     @Provides
     @Singleton
     @QueueDispatcher
     public fun provideQueueDispatcher(): CoroutineDispatcher =
-        Executors.newSingleThreadExecutor { runnable ->
-            Thread(runnable, "hydra-queue").apply { isDaemon = true }
-        }.asCoroutineDispatcher()
+        Executors
+            .newSingleThreadExecutor { runnable ->
+                Thread(runnable, "hydra-queue").apply { isDaemon = true }
+            }.asCoroutineDispatcher()
 }

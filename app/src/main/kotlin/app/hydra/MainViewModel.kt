@@ -12,13 +12,15 @@ import javax.inject.Inject
 
 /** Supplies the theme settings to the single activity (§29). */
 @HiltViewModel
-public class MainViewModel @Inject constructor(
-    settingsRepository: SettingsRepository,
-) : ViewModel() {
-
-    public val settings: StateFlow<HydraSettings> = settingsRepository.settings.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = HydraSettings(),
-    )
-}
+public class MainViewModel
+    @Inject
+    constructor(
+        settingsRepository: SettingsRepository,
+    ) : ViewModel() {
+        public val settings: StateFlow<HydraSettings> =
+            settingsRepository.settings.stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = HydraSettings(),
+            )
+    }

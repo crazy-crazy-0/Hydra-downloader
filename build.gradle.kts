@@ -24,7 +24,9 @@ subprojects {
     }
 
     extensions.configure<org.jlleitschuh.gradle.ktlint.KtlintExtension>("ktlint") {
-        android.set(project.plugins.hasPlugin("com.android.application") ||
-            project.plugins.hasPlugin("com.android.library"))
+        android.set(
+            project.plugins.hasPlugin("com.android.application") ||
+                project.plugins.hasPlugin("com.android.library"),
+        )
     }
 }

@@ -11,7 +11,6 @@ import app.hydra.core.model.SelfTestStep
  * yt-dlp internals. Implementations must be safe to call from any dispatcher; they hop internally.
  */
 public interface PythonBridge {
-
     /** Starts the interpreter if it is not running. Idempotent (§37). */
     public suspend fun ensureStarted(): HydraResult<Unit>
 
@@ -22,7 +21,10 @@ public interface PythonBridge {
     public suspend fun resolve(requestJson: String): HydraResult<String>
 
     /** `start_download(job_json)`; returns the job handle. */
-    public suspend fun startDownload(jobJson: String, onEvent: (String) -> Unit): HydraResult<Long>
+    public suspend fun startDownload(
+        jobJson: String,
+        onEvent: (String) -> Unit,
+    ): HydraResult<Long>
 
     /** `cancel(handle)`. */
     public suspend fun cancel(handle: Long): HydraResult<Unit>

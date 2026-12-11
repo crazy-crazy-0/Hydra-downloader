@@ -33,7 +33,10 @@ import app.hydra.core.designsystem.theme.HydraSpacing
 
 /** Engine versions and the offline self-test (§59). */
 @Composable
-public fun DiagnosticsRoute(onBack: () -> Unit, viewModel: DiagnosticsViewModel = hiltViewModel()) {
+public fun DiagnosticsRoute(
+    onBack: () -> Unit,
+    viewModel: DiagnosticsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) {
@@ -74,11 +77,12 @@ public fun DiagnosticsScreen(
                         val versions = state.versions
                         if (versions == null) {
                             Text(
-                                text = if (state.demoMode) {
-                                    "Demo mode: the Python bridge is not started."
-                                } else {
-                                    "Bridge not initialised."
-                                },
+                                text =
+                                    if (state.demoMode) {
+                                        "Demo mode: the Python bridge is not started."
+                                    } else {
+                                        "Bridge not initialised."
+                                    },
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         } else {
@@ -104,11 +108,12 @@ public fun DiagnosticsScreen(
                     Icon(
                         imageVector = if (step.passed) Icons.Default.CheckCircle else Icons.Default.Warning,
                         contentDescription = if (step.passed) "Passed" else "Failed",
-                        tint = if (step.passed) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.error
-                        },
+                        tint =
+                            if (step.passed) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.error
+                            },
                     )
                     Column {
                         Text(text = step.name, style = MaterialTheme.typography.bodyMedium)

@@ -18,8 +18,9 @@ import javax.inject.Inject
  * crash recorder. Nothing here touches the network or the interpreter (§65).
  */
 @HiltAndroidApp
-public class HydraApp : Application(), Configuration.Provider {
-
+public class HydraApp :
+    Application(),
+    Configuration.Provider {
     @Inject
     public lateinit var workerFactory: HiltWorkerFactory
 
@@ -30,10 +31,12 @@ public class HydraApp : Application(), Configuration.Provider {
     public lateinit var workScheduler: WorkScheduler
 
     override val workManagerConfiguration: Configuration
-        get() = Configuration.Builder()
-            .setWorkerFactory(workerFactory)
-            .setMinimumLoggingLevel(if (BuildConfig.DEBUG) android.util.Log.DEBUG else android.util.Log.INFO)
-            .build()
+        get() =
+            Configuration
+                .Builder()
+                .setWorkerFactory(workerFactory)
+                .setMinimumLoggingLevel(if (BuildConfig.DEBUG) android.util.Log.DEBUG else android.util.Log.INFO)
+                .build()
 
     override fun onCreate() {
         super.onCreate()

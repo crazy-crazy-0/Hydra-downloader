@@ -11,7 +11,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public object FfmpegEngineModule {
-
     @Provides
     @Singleton
     public fun provideFfmpegRunner(runner: FfmpegRunner): FfmpegRunner = runner

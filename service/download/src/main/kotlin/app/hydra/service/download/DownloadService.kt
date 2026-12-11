@@ -27,7 +27,6 @@ import javax.inject.Inject
  */
 @AndroidEntryPoint
 public class DownloadService : Service() {
-
     @Inject
     public lateinit var queueManager: QueueManager
 
@@ -47,7 +46,11 @@ public class DownloadService : Service() {
         notifier.createChannels()
     }
 
-    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+    override fun onStartCommand(
+        intent: Intent?,
+        flags: Int,
+        startId: Int,
+    ): Int {
         val notification = notifier.buildOngoing(emptyList())
         ServiceCompat.startForeground(
             this,
@@ -71,7 +74,9 @@ public class DownloadService : Service() {
     override fun onTimeout(startId: Int) {
         Timber.w("DownloadService timed out; checkpointing")
         scope.launch {
-            jobRepository.observeAll().first()
+            jobRepository
+                .observeAll()
+                .first()
                 .filter { it.state.isActive }
                 .forEach {
                     jobRepository.updateState(
@@ -87,15 +92,16 @@ public class DownloadService : Service() {
 
     private fun watchIdle() {
         idleWatcher?.cancel()
-        idleWatcher = scope.launch {
-            while (true) {
-                delay(IDLE_CHECK_MS)
-                if (!queueManager.hasActiveJobs) {
-                    stopSelf()
-                    return@launch
+        idleWatcher =
+            scope.launch {
+                while (true) {
+                    delay(IDLE_CHECK_MS)
+                    if (!queueManager.hasActiveJobs) {
+                        stopSelf()
+                        return@launch
+                    }
                 }
             }
-        }
     }
 
     override fun onDestroy() {

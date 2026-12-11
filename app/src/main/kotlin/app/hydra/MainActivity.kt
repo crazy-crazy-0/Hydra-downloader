@@ -15,7 +15,6 @@ import dagger.hilt.android.AndroidEntryPoint
 /** The single activity (§17.1, TR-02). */
 @AndroidEntryPoint
 public class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)

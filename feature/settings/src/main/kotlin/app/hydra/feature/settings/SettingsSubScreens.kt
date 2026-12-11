@@ -23,18 +23,23 @@ import app.hydra.core.model.SettingsDefaults
 
 /** Accounts: cookie import and login capture (§24.5). */
 @Composable
-public fun AccountsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+public fun AccountsRoute(
+    onBack: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Scaffold(topBar = { HydraTopBar(title = "Accounts", onBack = onBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState()),
         ) {
             Text(
-                text = "Cookies are stored in the Android Keystore-encrypted vault and are only read by " +
-                    "yt-dlp for the site you requested.",
+                text =
+                    "Cookies are stored in the Android Keystore-encrypted vault and are only read by " +
+                        "yt-dlp for the site you requested.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(HydraSpacing.lg),
             )
@@ -59,14 +64,18 @@ public fun AccountsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
 
 /** Storage: destinations and naming (§24.5). */
 @Composable
-public fun StorageSettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+public fun StorageSettingsRoute(
+    onBack: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Scaffold(topBar = { HydraTopBar(title = "Storage", onBack = onBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState()),
         ) {
             SettingLinkRow(
                 title = "Video folder",
@@ -90,11 +99,14 @@ public fun StorageSettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel
                 onCheckedChange = { overwrite ->
                     viewModel.onEvent(
                         SettingsEvent.Update {
-                            it.copy(collisionPolicy = if (overwrite) {
-                                app.hydra.core.model.CollisionPolicy.OVERWRITE
-                            } else {
-                                app.hydra.core.model.CollisionPolicy.RENAME
-                            })
+                            it.copy(
+                                collisionPolicy =
+                                    if (overwrite) {
+                                        app.hydra.core.model.CollisionPolicy.OVERWRITE
+                                    } else {
+                                        app.hydra.core.model.CollisionPolicy.RENAME
+                                    },
+                            )
                         },
                     )
                 },
@@ -109,14 +121,18 @@ private val PARALLEL_RANGE: ClosedFloatingPointRange<Float> =
 
 /** Download options: parallelism, retries, network policy (§24.5). */
 @Composable
-public fun DownloadOptionsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+public fun DownloadOptionsRoute(
+    onBack: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Scaffold(topBar = { HydraTopBar(title = "Download options", onBack = onBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState()),
         ) {
             SettingSliderRow(
                 title = "Parallel downloads",
@@ -156,14 +172,18 @@ public fun DownloadOptionsRoute(onBack: () -> Unit, viewModel: SettingsViewModel
 
 /** Advanced: proxy, extra args, reset (§24.5). */
 @Composable
-public fun AdvancedSettingsRoute(onBack: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
+public fun AdvancedSettingsRoute(
+    onBack: () -> Unit,
+    viewModel: SettingsViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Scaffold(topBar = { HydraTopBar(title = "Advanced", onBack = onBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState()),
         ) {
             SettingLinkRow(
                 title = "Proxy",
@@ -196,11 +216,12 @@ public fun AdvancedSettingsRoute(onBack: () -> Unit, viewModel: SettingsViewMode
 public fun AboutRoute(onBack: () -> Unit) {
     Scaffold(topBar = { HydraTopBar(title = "About", onBack = onBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(HydraSpacing.lg),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(HydraSpacing.lg),
         ) {
             Text(text = "Hydra Downloader", style = MaterialTheme.typography.headlineSmall)
             Text(
@@ -208,14 +229,16 @@ public fun AboutRoute(onBack: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
-                text = "Bundled engines: yt-dlp (Unlicense), FFmpeg (LGPL build), aria2 (GPL-2.0, optional " +
-                    "module), CPython (PSF licence).",
+                text =
+                    "Bundled engines: yt-dlp (Unlicense), FFmpeg (LGPL build), aria2 (GPL-2.0, optional " +
+                        "module), CPython (PSF licence).",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = HydraSpacing.md),
             )
             Text(
-                text = "You are responsible for complying with copyright law and with the terms of the " +
-                    "sites you download from.",
+                text =
+                    "You are responsible for complying with copyright law and with the terms of the " +
+                        "sites you download from.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = HydraSpacing.md),
             )

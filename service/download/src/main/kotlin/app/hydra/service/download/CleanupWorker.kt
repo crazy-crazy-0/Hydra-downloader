@@ -12,26 +12,27 @@ import java.io.File
 
 /** Periodic housekeeping: expired cache rows, old events, orphan work directories (§63). */
 @HiltWorker
-public class CleanupWorker @AssistedInject constructor(
-    @Assisted context: Context,
-    @Assisted params: WorkerParameters,
-    private val resolveCacheDao: ResolveCacheDao,
-    private val jobEventDao: JobEventDao,
-) : CoroutineWorker(context, params) {
-
-    override suspend fun doWork(): Result {
-        val now = System.currentTimeMillis()
-        resolveCacheDao.purgeExpired(now)
-        jobEventDao.purgeOlderThan(now - EVENT_RETENTION_MS)
-        val downloads = File(applicationContext.filesDir, "downloads")
-        downloads.listFiles()?.forEach { dir ->
-            val hasFiles = dir.listFiles()?.isNotEmpty() == true
-            if (!hasFiles) dir.delete()
+public class CleanupWorker
+    @AssistedInject
+    constructor(
+        @Assisted context: Context,
+        @Assisted params: WorkerParameters,
+        private val resolveCacheDao: ResolveCacheDao,
+        private val jobEventDao: JobEventDao,
+    ) : CoroutineWorker(context, params) {
+        override suspend fun doWork(): Result {
+            val now = System.currentTimeMillis()
+            resolveCacheDao.purgeExpired(now)
+            jobEventDao.purgeOlderThan(now - EVENT_RETENTION_MS)
+            val downloads = File(applicationContext.filesDir, "downloads")
+            downloads.listFiles()?.forEach { dir ->
+                val hasFiles = dir.listFiles()?.isNotEmpty() == true
+                if (!hasFiles) dir.delete()
+            }
+            return Result.success()
         }
-        return Result.success()
-    }
 
-    private companion object {
-        const val EVENT_RETENTION_MS = 14L * 24 * 60 * 60 * 1000
+        private companion object {
+            const val EVENT_RETENTION_MS = 14L * 24 * 60 * 60 * 1000
+        }
     }
-}

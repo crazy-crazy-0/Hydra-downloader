@@ -34,29 +34,31 @@ import javax.inject.Inject
 
 /** Detail for one job: state, format plan, output path and the log tail (§24.3). */
 @HiltViewModel
-public class JobDetailViewModel @Inject constructor(
-    observeJob: ObserveJobUseCase,
-    private val getJobLogTail: GetJobLogTailUseCase,
-    savedStateHandle: SavedStateHandle,
-) : ViewModel() {
+public class JobDetailViewModel
+    @Inject
+    constructor(
+        observeJob: ObserveJobUseCase,
+        private val getJobLogTail: GetJobLogTailUseCase,
+        savedStateHandle: SavedStateHandle,
+    ) : ViewModel() {
+        private val jobId: Long = savedStateHandle.get<Long>("id") ?: 0L
 
-    private val jobId: Long = savedStateHandle.get<Long>("id") ?: 0L
+        public val job: StateFlow<DownloadJob?> =
+            observeJob(jobId).stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = null,
+            )
 
-    public val job: StateFlow<DownloadJob?> = observeJob(jobId).stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = null,
-    )
+        private val _log = MutableStateFlow<List<String>>(emptyList())
 
-    private val _log = MutableStateFlow<List<String>>(emptyList())
+        /** Last 200 log lines, newest first. */
+        public val log: StateFlow<List<String>> = _log
 
-    /** Last 200 log lines, newest first. */
-    public val log: StateFlow<List<String>> = _log
-
-    init {
-        viewModelScope.launch { _log.value = getJobLogTail(jobId) }
+        init {
+            viewModelScope.launch { _log.value = getJobLogTail(jobId) }
+        }
     }
-}
 
 /** Stateless job detail. */
 @Composable
@@ -68,11 +70,12 @@ public fun JobDetailRoute(
     val log by viewModel.log.collectAsStateWithLifecycle()
     Scaffold(topBar = { HydraTopBar(title = "Job", onBack = onBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(HydraSpacing.lg),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(HydraSpacing.lg),
             verticalArrangement = Arrangement.spacedBy(HydraSpacing.sm),
         ) {
             val current = job
@@ -81,9 +84,10 @@ public fun JobDetailRoute(
             } else {
                 Text(current.title.ifBlank { current.url }, style = MaterialTheme.typography.titleLarge)
                 Text(
-                    text = "${current.state.name.lowercase()} · " +
-                        Formatters.percent(current.progressBytes, current.totalBytes) + " · " +
-                        Formatters.bytes(current.progressBytes) + " / " + Formatters.bytes(current.totalBytes),
+                    text =
+                        "${current.state.name.lowercase()} · " +
+                            Formatters.percent(current.progressBytes, current.totalBytes) + " · " +
+                            Formatters.bytes(current.progressBytes) + " / " + Formatters.bytes(current.totalBytes),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

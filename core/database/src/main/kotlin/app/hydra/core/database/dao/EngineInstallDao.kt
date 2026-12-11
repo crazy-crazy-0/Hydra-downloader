@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.Flow
 /** Engine install log (§43). */
 @Dao
 public interface EngineInstallDao {
-
     @Query("SELECT * FROM engine_installs ORDER BY installedAt DESC")
     public fun observeAll(): Flow<List<EngineInstallEntity>>
 
@@ -22,5 +21,8 @@ public interface EngineInstallDao {
     public suspend fun insert(entity: EngineInstallEntity): Long
 
     @Query("UPDATE engine_installs SET status = :status WHERE id = :id")
-    public suspend fun markStatus(id: Long, status: EngineInstallStatus)
+    public suspend fun markStatus(
+        id: Long,
+        status: EngineInstallStatus,
+    )
 }

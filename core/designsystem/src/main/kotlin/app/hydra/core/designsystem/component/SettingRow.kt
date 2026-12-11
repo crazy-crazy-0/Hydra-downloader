@@ -27,10 +27,11 @@ public fun SettingLinkRow(
     modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.md),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(HydraSpacing.md),
     ) {
@@ -59,9 +60,10 @@ public fun SettingSwitchRow(
     enabled: Boolean = true,
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(HydraSpacing.md),
     ) {

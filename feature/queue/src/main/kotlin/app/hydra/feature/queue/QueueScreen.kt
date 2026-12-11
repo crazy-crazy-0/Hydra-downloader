@@ -81,23 +81,38 @@ public fun QueueScreen(
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
                         text = { Text("Pause all") },
-                        onClick = { menuOpen = false; onEvent(QueueEvent.PauseAll) },
+                        onClick = {
+                            menuOpen = false
+                            onEvent(QueueEvent.PauseAll)
+                        },
                     )
                     DropdownMenuItem(
                         text = { Text("Resume all") },
-                        onClick = { menuOpen = false; onEvent(QueueEvent.ResumeAll) },
+                        onClick = {
+                            menuOpen = false
+                            onEvent(QueueEvent.ResumeAll)
+                        },
                     )
                     DropdownMenuItem(
                         text = { Text("Retry failed") },
-                        onClick = { menuOpen = false; onEvent(QueueEvent.ResumeAll) },
+                        onClick = {
+                            menuOpen = false
+                            onEvent(QueueEvent.ResumeAll)
+                        },
                     )
                     DropdownMenuItem(
                         text = { Text("Clear finished") },
-                        onClick = { menuOpen = false; onEvent(QueueEvent.ClearFinished) },
+                        onClick = {
+                            menuOpen = false
+                            onEvent(QueueEvent.ClearFinished)
+                        },
                     )
                     DropdownMenuItem(
                         text = { Text("Max parallel downloads") },
-                        onClick = { menuOpen = false; onEvent(QueueEvent.ShowParallelDialog) },
+                        onClick = {
+                            menuOpen = false
+                            onEvent(QueueEvent.ShowParallelDialog)
+                        },
                     )
                 }
             }
@@ -131,11 +146,12 @@ public fun QueueScreen(
                     items(state.visible, key = { it.id }) { job ->
                         DownloadItemCard(
                             job = job,
-                            subtitle = buildString {
-                                append(Formatters.percent(job.progressBytes, job.totalBytes))
-                                if (job.speedBps > 0) append(" · ").append(Formatters.speed(job.speedBps))
-                                job.etaSeconds?.let { append(" · ").append(Formatters.eta(it)) }
-                            },
+                            subtitle =
+                                buildString {
+                                    append(Formatters.percent(job.progressBytes, job.totalBytes))
+                                    if (job.speedBps > 0) append(" · ").append(Formatters.speed(job.speedBps))
+                                    job.etaSeconds?.let { append(" · ").append(Formatters.eta(it)) }
+                                },
                             onClick = { onOpenDetail(job.id) },
                             onToggle = { onEvent(QueueEvent.Toggle(job)) },
                             selected = job.id in state.selectedIds,

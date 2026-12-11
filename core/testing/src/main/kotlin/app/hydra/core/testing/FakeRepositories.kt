@@ -19,11 +19,13 @@ import kotlinx.coroutines.flow.map
 public class FakeMediaRepository(
     private val result: HydraResult<MediaInfo> = HydraResult.Success(TestData.media()),
 ) : MediaRepository {
-
     public var resolveCalls: Int = 0
         private set
 
-    override suspend fun resolve(url: String, forceRefresh: Boolean): HydraResult<MediaInfo> {
+    override suspend fun resolve(
+        url: String,
+        forceRefresh: Boolean,
+    ): HydraResult<MediaInfo> {
         resolveCalls++
         return result
     }
@@ -32,8 +34,9 @@ public class FakeMediaRepository(
 }
 
 /** In-memory [JobRepository] backed by a [MutableStateFlow]. */
-public class FakeJobRepository(initial: List<DownloadJob> = emptyList()) : JobRepository {
-
+public class FakeJobRepository(
+    initial: List<DownloadJob> = emptyList(),
+) : JobRepository {
     private val jobs = MutableStateFlow(initial)
 
     override fun observeAll(): Flow<List<DownloadJob>> = jobs
@@ -41,8 +44,7 @@ public class FakeJobRepository(initial: List<DownloadJob> = emptyList()) : JobRe
     override fun observeByState(states: Set<JobState>): Flow<List<DownloadJob>> =
         jobs.map { list -> list.filter { it.state in states } }
 
-    override fun observeById(id: Long): Flow<DownloadJob?> =
-        jobs.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeById(id: Long): Flow<DownloadJob?> = jobs.map { list -> list.firstOrNull { it.id == id } }
 
     override suspend fun get(id: Long): DownloadJob? = jobs.value.firstOrNull { it.id == id }
 
@@ -52,23 +54,39 @@ public class FakeJobRepository(initial: List<DownloadJob> = emptyList()) : JobRe
         return id
     }
 
-    override suspend fun updateState(id: Long, state: JobState, reason: PauseReason?) {
-        jobs.value = jobs.value.map {
-            if (it.id == id) it.copy(state = state, pauseReason = reason) else it
-        }
-    }
-
-    override suspend fun updateProgress(id: Long, bytes: Long, total: Long?, speedBps: Long, etaSeconds: Long?) {
-        jobs.value = jobs.value.map {
-            if (it.id == id) {
-                it.copy(progressBytes = bytes, totalBytes = total, speedBps = speedBps, etaSeconds = etaSeconds)
-            } else {
-                it
+    override suspend fun updateState(
+        id: Long,
+        state: JobState,
+        reason: PauseReason?,
+    ) {
+        jobs.value =
+            jobs.value.map {
+                if (it.id == id) it.copy(state = state, pauseReason = reason) else it
             }
-        }
     }
 
-    override suspend fun updateTitle(id: Long, title: String, thumbnailUrl: String?) {
+    override suspend fun updateProgress(
+        id: Long,
+        bytes: Long,
+        total: Long?,
+        speedBps: Long,
+        etaSeconds: Long?,
+    ) {
+        jobs.value =
+            jobs.value.map {
+                if (it.id == id) {
+                    it.copy(progressBytes = bytes, totalBytes = total, speedBps = speedBps, etaSeconds = etaSeconds)
+                } else {
+                    it
+                }
+            }
+    }
+
+    override suspend fun updateTitle(
+        id: Long,
+        title: String,
+        thumbnailUrl: String?,
+    ) {
         jobs.value = jobs.value.map { if (it.id == id) it.copy(title = title) else it }
     }
 
@@ -90,16 +108,22 @@ public class FakeJobRepository(initial: List<DownloadJob> = emptyList()) : JobRe
 
     override suspend fun activeCount(): Int = jobs.value.count { it.state.isActive }
 
-    override suspend fun appendEvent(jobId: Long, type: String, payload: String) = Unit
+    override suspend fun appendEvent(
+        jobId: Long,
+        type: String,
+        payload: String,
+    ) = Unit
 
-    override suspend fun tailEvents(jobId: Long, limit: Int): List<String> = emptyList()
+    override suspend fun tailEvents(
+        jobId: Long,
+        limit: Int,
+    ): List<String> = emptyList()
 }
 
 /** In-memory [SettingsRepository]. */
 public class FakeSettingsRepository(
     initial: HydraSettings = HydraSettings(demoMode = false),
 ) : SettingsRepository {
-
     private val state = MutableStateFlow(initial)
 
     override val settings: Flow<HydraSettings> = state
@@ -112,5 +136,4 @@ public class FakeSettingsRepository(
 }
 
 /** Convenience failure for tests that assert error surfacing. */
-public fun failure(message: String = "boom"): HydraResult.Failure =
-    HydraResult.Failure(HydraError.unknown(message))
+public fun failure(message: String = "boom"): HydraResult.Failure = HydraResult.Failure(HydraError.unknown(message))

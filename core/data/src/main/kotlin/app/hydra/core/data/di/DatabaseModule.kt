@@ -20,11 +20,13 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public object DatabaseModule {
-
     @Provides
     @Singleton
-    public fun provideDatabase(@ApplicationContext context: Context): HydraDatabase =
-        Room.databaseBuilder(context, HydraDatabase::class.java, "hydra.db")
+    public fun provideDatabase(
+        @ApplicationContext context: Context,
+    ): HydraDatabase =
+        Room
+            .databaseBuilder(context, HydraDatabase::class.java, "hydra.db")
             // §53: destructive fallback is forbidden; migrations are written by hand.
             .setJournalMode(androidx.room.RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
             .build()

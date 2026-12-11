@@ -30,73 +30,87 @@ public data class UpdatesUiState(
 /** Update Center intents. */
 public sealed interface UpdatesEvent {
     public data object Check : UpdatesEvent
-    public data class Install(val module: EngineModule, val version: String) : UpdatesEvent
-    public data class Rollback(val module: EngineModule) : UpdatesEvent
+
+    public data class Install(
+        val module: EngineModule,
+        val version: String,
+    ) : UpdatesEvent
+
+    public data class Rollback(
+        val module: EngineModule,
+    ) : UpdatesEvent
+
     public data object ErrorDismissed : UpdatesEvent
 }
 
 /** Update Center effects. */
 public sealed interface UpdatesEffect {
-    public data class Message(val text: String) : UpdatesEffect
+    public data class Message(
+        val text: String,
+    ) : UpdatesEffect
 }
 
 /** Engine updates, installs and rollback (§43, §60). */
 @HiltViewModel
-public class UpdatesViewModel @Inject constructor(
-    private val checkUpdates: CheckUpdatesUseCase,
-    private val installUpdate: InstallUpdateUseCase,
-    private val rollbackEngine: RollbackEngineUseCase,
-    observeEngineInstalls: ObserveEngineInstallsUseCase,
-) : MviViewModel<UpdatesUiState, UpdatesEvent, UpdatesEffect>(UpdatesUiState()) {
-
-    init {
-        observeEngineInstalls()
-            .onEach { installs -> reduce { copy(installs = installs) } }
-            .launchIn(viewModelScope)
-        onEvent(UpdatesEvent.Check)
-    }
-
-    override fun onEvent(event: UpdatesEvent) {
-        when (event) {
-            UpdatesEvent.Check -> check()
-            is UpdatesEvent.Install -> install(event.module, event.version)
-            is UpdatesEvent.Rollback -> rollback(event.module)
-            UpdatesEvent.ErrorDismissed -> reduce { copy(error = null) }
+public class UpdatesViewModel
+    @Inject
+    constructor(
+        private val checkUpdates: CheckUpdatesUseCase,
+        private val installUpdate: InstallUpdateUseCase,
+        private val rollbackEngine: RollbackEngineUseCase,
+        observeEngineInstalls: ObserveEngineInstallsUseCase,
+    ) : MviViewModel<UpdatesUiState, UpdatesEvent, UpdatesEffect>(UpdatesUiState()) {
+        init {
+            observeEngineInstalls()
+                .onEach { installs -> reduce { copy(installs = installs) } }
+                .launchIn(viewModelScope)
+            onEvent(UpdatesEvent.Check)
         }
-    }
 
-    private fun check() {
-        reduce { copy(isChecking = true, error = null) }
-        viewModelScope.launch {
-            when (val result = checkUpdates()) {
-                is HydraResult.Success -> reduce { copy(isChecking = false, updates = result.value) }
-                is HydraResult.Failure -> reduce { copy(isChecking = false, error = result.error) }
+        override fun onEvent(event: UpdatesEvent) {
+            when (event) {
+                UpdatesEvent.Check -> check()
+                is UpdatesEvent.Install -> install(event.module, event.version)
+                is UpdatesEvent.Rollback -> rollback(event.module)
+                UpdatesEvent.ErrorDismissed -> reduce { copy(error = null) }
+            }
+        }
+
+        private fun check() {
+            reduce { copy(isChecking = true, error = null) }
+            viewModelScope.launch {
+                when (val result = checkUpdates()) {
+                    is HydraResult.Success -> reduce { copy(isChecking = false, updates = result.value) }
+                    is HydraResult.Failure -> reduce { copy(isChecking = false, error = result.error) }
+                }
+            }
+        }
+
+        private fun install(
+            module: EngineModule,
+            version: String,
+        ) {
+            reduce { copy(busyModule = module) }
+            viewModelScope.launch {
+                val result = installUpdate(module, version)
+                reduce { copy(busyModule = null) }
+                when (result) {
+                    is HydraResult.Success -> emit(UpdatesEffect.Message("$module $version installed"))
+                    is HydraResult.Failure -> reduce { copy(error = result.error) }
+                }
+                check()
+            }
+        }
+
+        private fun rollback(module: EngineModule) {
+            reduce { copy(busyModule = module) }
+            viewModelScope.launch {
+                val result = rollbackEngine(module)
+                reduce { copy(busyModule = null) }
+                when (result) {
+                    is HydraResult.Success -> emit(UpdatesEffect.Message("$module rolled back"))
+                    is HydraResult.Failure -> reduce { copy(error = result.error) }
+                }
             }
         }
     }
-
-    private fun install(module: EngineModule, version: String) {
-        reduce { copy(busyModule = module) }
-        viewModelScope.launch {
-            val result = installUpdate(module, version)
-            reduce { copy(busyModule = null) }
-            when (result) {
-                is HydraResult.Success -> emit(UpdatesEffect.Message("$module $version installed"))
-                is HydraResult.Failure -> reduce { copy(error = result.error) }
-            }
-            check()
-        }
-    }
-
-    private fun rollback(module: EngineModule) {
-        reduce { copy(busyModule = module) }
-        viewModelScope.launch {
-            val result = rollbackEngine(module)
-            reduce { copy(busyModule = null) }
-            when (result) {
-                is HydraResult.Success -> emit(UpdatesEffect.Message("$module rolled back"))
-                is HydraResult.Failure -> reduce { copy(error = result.error) }
-            }
-        }
-    }
-}

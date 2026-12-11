@@ -74,9 +74,10 @@ public fun PreviewScreen(
         bottomBar = {
             Surface(tonalElevation = 3.dp) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(HydraSpacing.lg),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(HydraSpacing.lg),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
@@ -94,13 +95,21 @@ public fun PreviewScreen(
     ) { padding ->
         Box(modifier = Modifier.fillMaxSize().padding(padding)) {
             when {
-                state.isLoading -> CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-                state.error != null -> ErrorCard(
-                    error = state.error,
-                    onAction = { onEvent(PreviewEvent.Retry) },
-                    modifier = Modifier.padding(HydraSpacing.lg),
-                )
-                state.media != null -> PreviewContent(state = state, media = state.media, onEvent = onEvent)
+                state.isLoading -> {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                }
+
+                state.error != null -> {
+                    ErrorCard(
+                        error = state.error,
+                        onAction = { onEvent(PreviewEvent.Retry) },
+                        modifier = Modifier.padding(HydraSpacing.lg),
+                    )
+                }
+
+                state.media != null -> {
+                    PreviewContent(state = state, media = state.media, onEvent = onEvent)
+                }
             }
         }
     }
@@ -115,9 +124,10 @@ private fun PreviewContent(
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(HydraSpacing.lg),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(HydraSpacing.lg),
             horizontalArrangement = Arrangement.spacedBy(HydraSpacing.md),
         ) {
             HydraThumbnail(url = media.thumbnailUrl, width = 120.dp, height = 68.dp)
@@ -178,9 +188,10 @@ private fun PreviewContent(
                     }
                     items(media.formats, key = { it.formatId }) { format ->
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.sm),
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
@@ -198,6 +209,7 @@ private fun PreviewContent(
                         }
                     }
                 }
+
                 PreviewTab.SUBTITLES -> {
                     item {
                         SettingSwitchRow(
@@ -215,9 +227,10 @@ private fun PreviewContent(
                     }
                     items(media.subtitles, key = { it.language + it.format }) { track ->
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = HydraSpacing.lg),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = HydraSpacing.lg),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Checkbox(
@@ -228,17 +241,20 @@ private fun PreviewContent(
                         }
                     }
                 }
+
                 PreviewTab.TRIM -> {
                     item {
                         Column(modifier = Modifier.padding(HydraSpacing.lg)) {
                             Text(
-                                text = "Trim ${Formatters.duration(state.trimStartMs)} – " +
-                                    Formatters.duration(state.trimEndMs),
+                                text =
+                                    "Trim ${Formatters.duration(state.trimStartMs)} – " +
+                                        Formatters.duration(state.trimEndMs),
                                 style = MaterialTheme.typography.bodyLarge,
                             )
                             Text(
-                                text = "Range selection lands with the FFmpeg milestone; the values below " +
-                                    "are already persisted with the request.",
+                                text =
+                                    "Range selection lands with the FFmpeg milestone; the values below " +
+                                        "are already persisted with the request.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -251,6 +267,7 @@ private fun PreviewContent(
                         }
                     }
                 }
+
                 PreviewTab.OPTIONS -> {
                     item {
                         Column {

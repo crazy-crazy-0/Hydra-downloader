@@ -20,40 +20,61 @@ public data class SettingsUiState(
 
 /** Settings intents. */
 public sealed interface SettingsEvent {
-    public data class Update(val transform: (HydraSettings) -> HydraSettings) : SettingsEvent
-    public data class SetTheme(val mode: ThemeMode) : SettingsEvent
+    public data class Update(
+        val transform: (HydraSettings) -> HydraSettings,
+    ) : SettingsEvent
+
+    public data class SetTheme(
+        val mode: ThemeMode,
+    ) : SettingsEvent
+
     public data object ToggleClipboardDetection : SettingsEvent
+
     public data object ClearClipboardDetection : SettingsEvent
 }
 
 /** Settings effects. */
 public sealed interface SettingsEffect {
-    public data class Message(val text: String) : SettingsEffect
+    public data class Message(
+        val text: String,
+    ) : SettingsEffect
 }
 
 /** Settings backed by DataStore (§24.5, §56). */
 @HiltViewModel
-public class SettingsViewModel @Inject constructor(
-    observeSettings: ObserveSettingsUseCase,
-    private val updateSetting: UpdateSettingUseCase,
-) : MviViewModel<SettingsUiState, SettingsEvent, SettingsEffect>(SettingsUiState()) {
+public class SettingsViewModel
+    @Inject
+    constructor(
+        observeSettings: ObserveSettingsUseCase,
+        private val updateSetting: UpdateSettingUseCase,
+    ) : MviViewModel<SettingsUiState, SettingsEvent, SettingsEffect>(SettingsUiState()) {
+        init {
+            observeSettings()
+                .onEach { settings -> reduce { copy(settings = settings, isLoading = false) } }
+                .launchIn(viewModelScope)
+        }
 
-    init {
-        observeSettings()
-            .onEach { settings -> reduce { copy(settings = settings, isLoading = false) } }
-            .launchIn(viewModelScope)
-    }
+        override fun onEvent(event: SettingsEvent) {
+            when (event) {
+                is SettingsEvent.Update -> {
+                    viewModelScope.launch { updateSetting(event.transform) }
+                }
 
-    override fun onEvent(event: SettingsEvent) {
-        when (event) {
-            is SettingsEvent.Update -> viewModelScope.launch { updateSetting(event.transform) }
-            is SettingsEvent.SetTheme -> viewModelScope.launch {
-                updateSetting { it.copy(theme = event.mode, amoled = event.mode == ThemeMode.AMOLED) }
+                is SettingsEvent.SetTheme -> {
+                    viewModelScope.launch {
+                        updateSetting { it.copy(theme = event.mode, amoled = event.mode == ThemeMode.AMOLED) }
+                    }
+                }
+
+                SettingsEvent.ToggleClipboardDetection -> {
+                    viewModelScope.launch {
+                        updateSetting { it.copy(clipboardDetect = !it.clipboardDetect) }
+                    }
+                }
+
+                SettingsEvent.ClearClipboardDetection -> {
+                    Unit
+                }
             }
-            SettingsEvent.ToggleClipboardDetection -> viewModelScope.launch {
-                updateSetting { it.copy(clipboardDetect = !it.clipboardDetect) }
-            }
-            SettingsEvent.ClearClipboardDetection -> Unit
         }
     }
-}

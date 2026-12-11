@@ -79,9 +79,10 @@ public fun HistoryScreen(
             OutlinedTextField(
                 value = state.query,
                 onValueChange = { viewModel.onEvent(HistoryEvent.QueryChanged(it)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = HydraSpacing.lg),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = HydraSpacing.lg),
                 singleLine = true,
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 label = { Text("Search title, uploader or site") },
@@ -121,9 +122,10 @@ public fun HistoryScreen(
                     items(paged.itemCount) { index ->
                         val item = paged[index] ?: return@items
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.xs),
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = HydraSpacing.lg, vertical = HydraSpacing.xs),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(HydraSpacing.md),
                         ) {
@@ -139,8 +141,9 @@ public fun HistoryScreen(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    text = "${item.uploader} · ${item.site} · " +
-                                        Formatters.dateTime(item.completedAt),
+                                    text =
+                                        "${item.uploader} · ${item.site} · " +
+                                            Formatters.dateTime(item.completedAt),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,

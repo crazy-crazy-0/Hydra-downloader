@@ -16,8 +16,9 @@ import kotlinx.coroutines.launch
  * One immutable [StateFlow] out, one [Channel] of one-shot effects out. Rotation replays neither,
  * because effects are consumed once.
  */
-public abstract class MviViewModel<S : Any, E : Any, F : Any>(initial: S) : ViewModel() {
-
+public abstract class MviViewModel<S : Any, E : Any, F : Any>(
+    initial: S,
+) : ViewModel() {
     private val _state = MutableStateFlow(initial)
 
     /** Current screen state. */

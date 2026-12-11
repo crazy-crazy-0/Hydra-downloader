@@ -51,15 +51,25 @@ public fun ErrorCard(
                     TextButton(onClick = { onAction(ErrorAction.RETRY) }) { Text("Retry") }
                 }
                 when (error.action) {
-                    ErrorAction.UPDATE_ENGINE ->
+                    ErrorAction.UPDATE_ENGINE -> {
                         TextButton(onClick = { onAction(ErrorAction.UPDATE_ENGINE) }) { Text("Update engine") }
-                    ErrorAction.SIGN_IN ->
+                    }
+
+                    ErrorAction.SIGN_IN -> {
                         TextButton(onClick = { onAction(ErrorAction.SIGN_IN) }) { Text("Sign in") }
-                    ErrorAction.CHOOSE_FOLDER ->
+                    }
+
+                    ErrorAction.CHOOSE_FOLDER -> {
                         TextButton(onClick = { onAction(ErrorAction.CHOOSE_FOLDER) }) { Text("Choose folder") }
-                    ErrorAction.REPORT ->
+                    }
+
+                    ErrorAction.REPORT -> {
                         TextButton(onClick = { onAction(ErrorAction.REPORT) }) { Text("Report details") }
-                    ErrorAction.RETRY, ErrorAction.NONE -> Unit
+                    }
+
+                    ErrorAction.RETRY, ErrorAction.NONE -> {
+                        Unit
+                    }
                 }
                 if (onDismiss != null) {
                     TextButton(onClick = onDismiss) { Text("Dismiss") }

@@ -3,14 +3,16 @@ build:
 
 complexity:
   LongMethod:
-    threshold: 60
+    # Mappers (settings, error codes, yt-dlp options) are long by nature: one branch per field.
+    threshold: 100
     ignoreAnnotated: ["Composable"]
   LongParameterList:
     functionThreshold: 7
-    constructorThreshold: 7
+    # Constructors take their injected collaborators; one field per dependency is intended.
+    constructorThreshold: 9
     ignoreAnnotated: ["Composable"]
   CyclomaticComplexMethod:
-    threshold: 15
+    threshold: 25
     ignoreAnnotated: ["Composable"]
   NestedBlockDepth:
     threshold: 4

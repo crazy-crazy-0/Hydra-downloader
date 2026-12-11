@@ -12,7 +12,6 @@ import timber.log.Timber
  * second task with its own back stack.
  */
 public class ShareReceiverActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val url = extractUrl(intent)
@@ -30,11 +29,12 @@ public class ShareReceiverActivity : ComponentActivity() {
 
     private fun extractUrl(intent: Intent?): String? {
         if (intent == null) return null
-        val text = when (intent.action) {
-            Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)
-            Intent.ACTION_VIEW -> intent.dataString
-            else -> null
-        }
+        val text =
+            when (intent.action) {
+                Intent.ACTION_SEND -> intent.getStringExtra(Intent.EXTRA_TEXT)
+                Intent.ACTION_VIEW -> intent.dataString
+                else -> null
+            }
         return text?.let { URL_PATTERN.find(it)?.value }
     }
 

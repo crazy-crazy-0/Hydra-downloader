@@ -42,22 +42,31 @@ public data class HydraError(
         public fun network(message: String): HydraError =
             HydraError(ErrorCode.NETWORK_UNAVAILABLE, message, retryable = true, action = ErrorAction.RETRY)
 
-        public fun unknown(message: String, raw: String? = null): HydraError =
+        public fun unknown(
+            message: String,
+            raw: String? = null,
+        ): HydraError =
             HydraError(ErrorCode.UNKNOWN, message, retryable = false, action = ErrorAction.REPORT, raw = raw)
     }
 }
 
 /** Result type used by every repository and use case (§34). */
 public sealed interface HydraResult<out T> {
-    public data class Success<T>(val value: T) : HydraResult<T>
-    public data class Failure(val error: HydraError) : HydraResult<Nothing>
+    public data class Success<T>(
+        val value: T,
+    ) : HydraResult<T>
+
+    public data class Failure(
+        val error: HydraError,
+    ) : HydraResult<Nothing>
 }
 
 /** Maps the success value, preserving failures. */
-public inline fun <T, R> HydraResult<T>.map(transform: (T) -> R): HydraResult<R> = when (this) {
-    is HydraResult.Success -> HydraResult.Success(transform(value))
-    is HydraResult.Failure -> this
-}
+public inline fun <T, R> HydraResult<T>.map(transform: (T) -> R): HydraResult<R> =
+    when (this) {
+        is HydraResult.Success -> HydraResult.Success(transform(value))
+        is HydraResult.Failure -> this
+    }
 
 /** Returns the value or null. */
 public fun <T> HydraResult<T>.getOrNull(): T? = (this as? HydraResult.Success)?.value

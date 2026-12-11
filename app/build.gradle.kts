@@ -11,11 +11,13 @@ plugins {
 
 android {
     namespace = "app.hydra"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    // SDK levels are pinned here rather than read from the catalog: a
+    // `libs.versions.x.get().toInt()` chain trips ktlint's chain-method rule.
+    compileSdk = 36
 
     defaultConfig {
-        minSdk = libs.versions.minSdk.get().toInt()
-        targetSdk = libs.versions.targetSdk.get().toInt()
+        minSdk = 26
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
         vectorDrawables { useSupportLibrary = true }

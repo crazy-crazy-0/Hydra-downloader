@@ -11,7 +11,6 @@ import kotlinx.coroutines.flow.Flow
 /** History archive queries (§55). */
 @Dao
 public interface HistoryDao {
-
     @Query(
         """
         SELECT * FROM history

@@ -11,10 +11,11 @@ import org.junit.Test
 
 /** §39.1 option mapping. */
 class YtDlpJobBuilderTest {
-
     private fun options(request: DownloadRequest): kotlinx.serialization.json.JsonObject =
-        Json.parseToJsonElement(YtDlpJobBuilder.jobJson(request, "/work"))
-            .jsonObject["options"]!!.jsonObject
+        Json
+            .parseToJsonElement(YtDlpJobBuilder.jobJson(request, "/work"))
+            .jsonObject["options"]!!
+            .jsonObject
 
     @Test
     fun `preset maps to a format selector`() {
@@ -24,9 +25,10 @@ class YtDlpJobBuilderTest {
 
     @Test
     fun `audio preset extracts audio`() {
-        val options = options(
-            DownloadRequest(url = "u", preset = Preset.MP3, audioFormat = AudioFormat.FLAC),
-        )
+        val options =
+            options(
+                DownloadRequest(url = "u", preset = Preset.MP3, audioFormat = AudioFormat.FLAC),
+            )
         assertThat(options["extractaudio"]!!.jsonPrimitive.content).isEqualTo("true")
         assertThat(options["audioformat"]!!.jsonPrimitive.content).isEqualTo("flac")
     }

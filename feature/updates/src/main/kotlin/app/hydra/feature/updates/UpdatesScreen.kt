@@ -33,7 +33,10 @@ import app.hydra.core.ui.format.Formatters
 
 /** Update Center (§60). */
 @Composable
-public fun UpdatesRoute(onBack: () -> Unit, viewModel: UpdatesViewModel = hiltViewModel()) {
+public fun UpdatesRoute(
+    onBack: () -> Unit,
+    viewModel: UpdatesViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) {
@@ -127,8 +130,9 @@ public fun UpdatesScreen(
             }
             items(state.installs, key = { it.id }) { install ->
                 Text(
-                    text = "${install.module.name} ${install.version} · ${install.status.name.lowercase()} · " +
-                        Formatters.dateTime(install.installedAt),
+                    text =
+                        "${install.module.name} ${install.version} · ${install.status.name.lowercase()} · " +
+                            Formatters.dateTime(install.installedAt),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

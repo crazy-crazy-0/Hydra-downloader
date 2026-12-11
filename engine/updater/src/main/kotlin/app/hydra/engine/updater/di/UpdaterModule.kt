@@ -12,7 +12,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public abstract class UpdaterModule {
-
     @Binds
     @Singleton
     public abstract fun bindEngineRepository(impl: UpdateManager): EngineRepository

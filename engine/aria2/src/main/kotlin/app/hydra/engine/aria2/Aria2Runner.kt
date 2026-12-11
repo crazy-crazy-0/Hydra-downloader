@@ -19,68 +19,72 @@ import javax.inject.Singleton
  * active.
  */
 @Singleton
-public class Aria2Runner @Inject constructor(
-    @ApplicationContext private val context: Context,
-) {
+public class Aria2Runner
+    @Inject
+    constructor(
+        @ApplicationContext private val context: Context,
+    ) {
+        private var process: Process? = null
 
-    private var process: Process? = null
+        /** Secret the RPC client must present. Rotates on every start. */
+        @Volatile
+        public var secret: String = ""
+            private set
 
-    /** Secret the RPC client must present. Rotates on every start. */
-    @Volatile
-    public var secret: String = ""
-        private set
-
-    /** Starts aria2 if it is not running. */
-    public fun ensureStarted(): HydraResult<Unit> {
-        val running = process?.isAlive == true
-        if (running) return HydraResult.Success(Unit)
-        val binary = File(context.applicationInfo.nativeLibraryDir, "libaria2c.so")
-        if (!binary.exists()) {
-            return HydraResult.Failure(
-                HydraError(
-                    code = ErrorCode.ENGINE_INCOMPATIBLE,
-                    message = "aria2 is not included in this build.",
-                    retryable = false,
-                    action = ErrorAction.NONE,
-                ),
-            )
+        /** Starts aria2 if it is not running. */
+        public fun ensureStarted(): HydraResult<Unit> {
+            val running = process?.isAlive == true
+            if (running) return HydraResult.Success(Unit)
+            val binary = File(context.applicationInfo.nativeLibraryDir, "libaria2c.so")
+            if (!binary.exists()) {
+                return HydraResult.Failure(
+                    HydraError(
+                        code = ErrorCode.ENGINE_INCOMPATIBLE,
+                        message = "aria2 is not included in this build.",
+                        retryable = false,
+                        action = ErrorAction.NONE,
+                    ),
+                )
+            }
+            return runCatching {
+                secret =
+                    ByteArray(16)
+                        .also { SecureRandom().nextBytes(it) }
+                        .joinToString("") { byte -> "%02x".format(byte) }
+                val session = File(context.cacheDir, "aria2.session")
+                process =
+                    ProcessBuilder(
+                        binary.absolutePath,
+                        "--enable-rpc=true",
+                        "--rpc-listen-all=false",
+                        "--rpc-listen-port=6800",
+                        "--rpc-secret=$secret",
+                        "--dir=${context.filesDir.absolutePath}",
+                        "--save-session=${session.absolutePath}",
+                        "--input-file=${session.absolutePath}",
+                        "--save-session-interval=30",
+                        "--continue=true",
+                        "--quiet=true",
+                    ).start()
+                HydraResult.Success(Unit)
+            }.getOrElse { throwable ->
+                Timber.e(throwable, "aria2 failed to start")
+                HydraResult.Failure(
+                    HydraError(
+                        code = ErrorCode.ENGINE_INCOMPATIBLE,
+                        message = "aria2 could not start.",
+                        retryable = true,
+                        action = ErrorAction.REPORT,
+                        raw = throwable.stackTraceToString(),
+                    ),
+                )
+            }
         }
-        return runCatching {
-            secret = ByteArray(16).also { SecureRandom().nextBytes(it) }
-                .joinToString("") { byte -> "%02x".format(byte) }
-            val session = File(context.cacheDir, "aria2.session")
-            process = ProcessBuilder(
-                binary.absolutePath,
-                "--enable-rpc=true",
-                "--rpc-listen-all=false",
-                "--rpc-listen-port=6800",
-                "--rpc-secret=$secret",
-                "--dir=${context.filesDir.absolutePath}",
-                "--save-session=${session.absolutePath}",
-                "--input-file=${session.absolutePath}",
-                "--save-session-interval=30",
-                "--continue=true",
-                "--quiet=true",
-            ).start()
-            HydraResult.Success(Unit)
-        }.getOrElse { throwable ->
-            Timber.e(throwable, "aria2 failed to start")
-            HydraResult.Failure(
-                HydraError(
-                    code = ErrorCode.ENGINE_INCOMPATIBLE,
-                    message = "aria2 could not start.",
-                    retryable = true,
-                    action = ErrorAction.REPORT,
-                    raw = throwable.stackTraceToString(),
-                ),
-            )
+
+        /** Stops the daemon, saving the session. */
+        public fun stop() {
+            runCatching { process?.destroy() }
+            process = null
+            secret = ""
         }
     }
-
-    /** Stops the daemon, saving the session. */
-    public fun stop() {
-        runCatching { process?.destroy() }
-        process = null
-        secret = ""
-    }
-}

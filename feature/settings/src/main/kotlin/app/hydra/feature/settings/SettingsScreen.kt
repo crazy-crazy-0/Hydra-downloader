@@ -65,10 +65,11 @@ public fun SettingsScreen(
         topBar = { HydraTopBar(title = "Settings") },
     ) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState()),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .verticalScroll(rememberScrollState()),
         ) {
             SectionLabel("Downloads")
             SettingLinkRow(
@@ -118,7 +119,10 @@ public fun SettingsScreen(
             SectionLabel("Appearance")
             SettingLinkRow(
                 title = "Theme",
-                subtitle = state.settings.theme.name.lowercase().replaceFirstChar { it.uppercase() },
+                subtitle =
+                    state.settings.theme.name
+                        .lowercase()
+                        .replaceFirstChar { it.uppercase() },
                 onClick = { onEvent(SettingsEvent.SetTheme(nextTheme(state.settings.theme))) },
             )
             SettingSwitchRow(
@@ -157,9 +161,10 @@ private fun SectionLabel(text: String) {
     )
 }
 
-private fun nextTheme(current: ThemeMode): ThemeMode = when (current) {
-    ThemeMode.SYSTEM -> ThemeMode.LIGHT
-    ThemeMode.LIGHT -> ThemeMode.DARK
-    ThemeMode.DARK -> ThemeMode.AMOLED
-    ThemeMode.AMOLED -> ThemeMode.SYSTEM
-}
+private fun nextTheme(current: ThemeMode): ThemeMode =
+    when (current) {
+        ThemeMode.SYSTEM -> ThemeMode.LIGHT
+        ThemeMode.LIGHT -> ThemeMode.DARK
+        ThemeMode.DARK -> ThemeMode.AMOLED
+        ThemeMode.AMOLED -> ThemeMode.SYSTEM
+    }

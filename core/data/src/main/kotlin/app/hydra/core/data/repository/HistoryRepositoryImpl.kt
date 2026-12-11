@@ -20,39 +20,46 @@ import javax.inject.Singleton
 
 /** Paging 3 over the Room archive. */
 @Singleton
-public class HistoryRepositoryImpl @Inject constructor(
-    private val historyDao: HistoryDao,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
-) : HistoryRepository {
+public class HistoryRepositoryImpl
+    @Inject
+    constructor(
+        private val historyDao: HistoryDao,
+        @IoDispatcher private val ioDispatcher: CoroutineDispatcher,
+    ) : HistoryRepository {
+        override fun paged(filter: HistoryFilter): Flow<PagingData<HistoryItem>> =
+            Pager(
+                config = PagingConfig(pageSize = 30, prefetchDistance = 10, enablePlaceholders = false),
+                pagingSourceFactory = {
+                    historyDao.pagingSource(
+                        query = filter.query.trim(),
+                        status = filter.status,
+                        site = filter.site,
+                        sort = filter.sort.name,
+                    )
+                },
+            ).flow
+                .map { data -> data.map(HistoryMapper::toDomain) }
+                .flowOn(ioDispatcher)
 
-    override fun paged(filter: HistoryFilter): Flow<PagingData<HistoryItem>> = Pager(
-        config = PagingConfig(pageSize = 30, prefetchDistance = 10, enablePlaceholders = false),
-        pagingSourceFactory = {
-            historyDao.pagingSource(
-                query = filter.query.trim(),
-                status = filter.status,
-                site = filter.site,
-                sort = filter.sort.name,
-            )
-        },
-    ).flow
-        .map { data -> data.map(HistoryMapper::toDomain) }
-        .flowOn(ioDispatcher)
+        override fun observeById(id: Long): Flow<HistoryItem?> =
+            historyDao
+                .observeById(id)
+                .map { row -> row?.let(HistoryMapper::toDomain) }
+                .flowOn(ioDispatcher)
 
-    override fun observeById(id: Long): Flow<HistoryItem?> = historyDao.observeById(id)
-        .map { row -> row?.let(HistoryMapper::toDomain) }
-        .flowOn(ioDispatcher)
+        override suspend fun archive(item: HistoryItem): Long =
+            withContext(ioDispatcher) { historyDao.insert(HistoryMapper.toEntity(item)) }
 
-    override suspend fun archive(item: HistoryItem): Long =
-        withContext(ioDispatcher) { historyDao.insert(HistoryMapper.toEntity(item)) }
-
-    override suspend fun delete(ids: List<Long>, deleteFiles: Boolean) {
-        withContext(ioDispatcher) {
-            // File deletion is delegated to StorageRepository by the caller: the archive row is the
-            // source of truth, and a failed file delete must not resurrect the row.
-            historyDao.deleteByIds(ids)
+        override suspend fun delete(
+            ids: List<Long>,
+            deleteFiles: Boolean,
+        ) {
+            withContext(ioDispatcher) {
+                // File deletion is delegated to StorageRepository by the caller: the archive row is the
+                // source of truth, and a failed file delete must not resurrect the row.
+                historyDao.deleteByIds(ids)
+            }
         }
-    }
 
-    override suspend fun count(): Int = withContext(ioDispatcher) { historyDao.count() }
-}
+        override suspend fun count(): Int = withContext(ioDispatcher) { historyDao.count() }
+    }

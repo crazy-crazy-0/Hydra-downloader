@@ -9,9 +9,11 @@ import app.hydra.core.database.entity.ResolveCacheEntity
 /** Ten-minute resolve cache (§53). */
 @Dao
 public interface ResolveCacheDao {
-
     @Query("SELECT * FROM resolve_cache WHERE urlHash = :urlHash AND expiresAt > :now LIMIT 1")
-    public suspend fun get(urlHash: String, now: Long): ResolveCacheEntity?
+    public suspend fun get(
+        urlHash: String,
+        now: Long,
+    ): ResolveCacheEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     public suspend fun put(entity: ResolveCacheEntity)

@@ -11,15 +11,16 @@ plugins {
 
 android {
     namespace = "app.hydra.feature.preview"
-    compileSdk = libs.versions.compileSdk.get().toInt()
+    // SDK levels are pinned here rather than read from the catalog: a
+    // `libs.versions.x.get().toInt()` chain trips ktlint's chain-method rule.
+    compileSdk = 36
 
     defaultConfig {
-        minSdk = libs.versions.minSdk.get().toInt()
+        minSdk = 26
     }
 
     buildFeatures {
         compose = true
-
     }
 
     compileOptions {

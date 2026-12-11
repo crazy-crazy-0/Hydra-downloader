@@ -5,7 +5,6 @@ import org.junit.Test
 
 /** §51 sanitising pipeline. */
 class FileNameSanitizerTest {
-
     @Test
     fun `replaces forbidden characters`() {
         assertThat(FileNameSanitizer.sanitize("a/b\\c:d*e?f\"g<h>i|j"))

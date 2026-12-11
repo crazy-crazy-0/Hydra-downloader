@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -45,9 +46,19 @@ public fun DownloadItemCard(
     onLongClick: (() -> Unit)? = null,
 ) {
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+        colors =
+            CardDefaults.cardColors(
+                containerColor =
+                    if (selected) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+            ),
     ) {
         Row(
             modifier = Modifier.padding(HydraSpacing.md),
@@ -84,12 +95,20 @@ public fun DownloadItemCard(
                 }
             }
             IconButton(onClick = onToggle) {
-                val (icon, label) = when (job.state) {
-                    JobState.DOWNLOADING, JobState.RESOLVING, JobState.POST_PROCESSING ->
-                        Icons.Default.Pause to "Pause ${job.title}"
-                    JobState.FAILED, JobState.CANCELLED -> Icons.Default.Refresh to "Retry ${job.title}"
-                    else -> Icons.Default.PlayArrow to "Resume ${job.title}"
-                }
+                val (icon, label) =
+                    when (job.state) {
+                        JobState.DOWNLOADING, JobState.RESOLVING, JobState.POST_PROCESSING -> {
+                            Icons.Default.Pause to "Pause ${job.title}"
+                        }
+
+                        JobState.FAILED, JobState.CANCELLED -> {
+                            Icons.Default.Refresh to "Retry ${job.title}"
+                        }
+
+                        else -> {
+                            Icons.Default.PlayArrow to "Resume ${job.title}"
+                        }
+                    }
                 Icon(icon, contentDescription = label, modifier = Modifier.size(HydraSizes.touchTarget / 2))
             }
         }

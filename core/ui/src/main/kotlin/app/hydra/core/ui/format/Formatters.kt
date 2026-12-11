@@ -2,11 +2,11 @@ package app.hydra.core.ui.format
 
 import java.text.DateFormat
 import java.util.Date
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /** Display formatting shared by every screen. Pure functions, unit-tested. */
 public object Formatters {
-
     /** 1536 -> "1.5 KB" using binary units, the convention users expect from a downloader. */
     public fun bytes(value: Long?): String {
         if (value == null || value < 0) return "—"
@@ -19,9 +19,9 @@ public object Formatters {
             unit++
         }
         return if (size >= 100) {
-            String.format("%.0f %s", size, units[unit])
+            String.format(Locale.getDefault(), "%.0f %s", size, units[unit])
         } else {
-            String.format("%.1f %s", size, units[unit])
+            String.format(Locale.getDefault(), "%.1f %s", size, units[unit])
         }
     }
 
@@ -33,9 +33,9 @@ public object Formatters {
         val minutes = (totalSeconds % 3600) / 60
         val seconds = totalSeconds % 60
         return if (hours > 0) {
-            String.format("%d:%02d:%02d", hours, minutes, seconds)
+            String.format(Locale.getDefault(), "%d:%02d:%02d", hours, minutes, seconds)
         } else {
-            String.format("%02d:%02d", minutes, seconds)
+            String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)
         }
     }
 
@@ -58,15 +58,18 @@ public object Formatters {
     public fun compactCount(value: Long?): String {
         if (value == null) return "—"
         return when {
-            value >= 1_000_000_000 -> String.format("%.1fB", value / 1_000_000_000.0)
-            value >= 1_000_000 -> String.format("%.1fM", value / 1_000_000.0)
-            value >= 1_000 -> String.format("%.1fK", value / 1_000.0)
+            value >= 1_000_000_000 -> String.format(Locale.getDefault(), "%.1fB", value / 1_000_000_000.0)
+            value >= 1_000_000 -> String.format(Locale.getDefault(), "%.1fM", value / 1_000_000.0)
+            value >= 1_000 -> String.format(Locale.getDefault(), "%.1fK", value / 1_000.0)
             else -> value.toString()
         }
     }
 
     /** Progress percentage for a known total. */
-    public fun percent(progress: Long, total: Long?): String {
+    public fun percent(
+        progress: Long,
+        total: Long?,
+    ): String {
         if (total == null || total <= 0) return "—"
         return "${(progress * 100 / total).coerceIn(0, 100)}%"
     }

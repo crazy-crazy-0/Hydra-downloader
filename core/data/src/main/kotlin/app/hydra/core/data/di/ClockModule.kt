@@ -12,7 +12,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public object ClockModule {
-
     @Provides
     @Singleton
     public fun provideClock(): HydraClock = SystemHydraClock()

@@ -11,14 +11,14 @@ public data class ProbeResult(
 
 /** Parses `ffprobe -of default=noprint_wrappers=1` key=value output. */
 public object FfprobeParser {
-
     public fun parse(output: String): ProbeResult {
-        val entries = output.lineSequence()
-            .mapNotNull { line ->
-                val index = line.indexOf('=')
-                if (index <= 0) null else line.substring(0, index) to line.substring(index + 1)
-            }
-            .toList()
+        val entries =
+            output
+                .lineSequence()
+                .mapNotNull { line ->
+                    val index = line.indexOf('=')
+                    if (index <= 0) null else line.substring(0, index) to line.substring(index + 1)
+                }.toList()
 
         val duration = entries.lastOrNull { it.first == "duration" }?.second?.toDoubleOrNull()
         val width = entries.lastOrNull { it.first == "width" }?.second?.toIntOrNull()

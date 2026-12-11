@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +44,15 @@ public fun MediaCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
+        colors =
+            CardDefaults.cardColors(
+                containerColor =
+                    if (selected) {
+                        MaterialTheme.colorScheme.secondaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.surfaceContainerLow
+                    },
+            ),
     ) {
         Row(
             modifier = Modifier.padding(HydraSpacing.md),
@@ -53,10 +63,14 @@ public fun MediaCard(
                 model = thumbnailUrl,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .width(HydraSizes.thumbnailWidth)
-                    .height(HydraSizes.thumbnailHeight)
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(HydraRadius.small)),
+                modifier =
+                    Modifier
+                        .width(HydraSizes.thumbnailWidth)
+                        .height(HydraSizes.thumbnailHeight)
+                        .clip(
+                            androidx.compose.foundation.shape
+                                .RoundedCornerShape(HydraRadius.small),
+                        ),
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -90,8 +104,12 @@ public fun HydraThumbnail(
         model = url,
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = modifier
-            .size(width = width, height = height)
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(HydraRadius.small)),
+        modifier =
+            modifier
+                .size(width = width, height = height)
+                .clip(
+                    androidx.compose.foundation.shape
+                        .RoundedCornerShape(HydraRadius.small),
+                ),
     )
 }

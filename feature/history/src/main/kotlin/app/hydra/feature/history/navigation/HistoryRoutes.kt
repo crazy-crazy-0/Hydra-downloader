@@ -8,4 +8,6 @@ public object HistoryRoute
 
 /** One archived item. */
 @Serializable
-public data class HistoryDetailRoute(val id: Long)
+public data class HistoryDetailRoute(
+    val id: Long,
+)

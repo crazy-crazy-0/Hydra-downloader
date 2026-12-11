@@ -7,4 +7,6 @@ import kotlinx.serialization.Serializable
  * user confirms on this screen (§24.2, §80.8). See docs/adr/0005-preview-route-key.md.
  */
 @Serializable
-public data class PreviewRoute(val url: String)
+public data class PreviewRoute(
+    val url: String,
+)

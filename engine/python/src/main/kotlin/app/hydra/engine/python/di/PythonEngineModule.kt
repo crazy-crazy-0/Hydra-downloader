@@ -12,7 +12,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 public abstract class PythonEngineModule {
-
     @Binds
     @Singleton
     public abstract fun bindPythonBridge(impl: PythonBridgeImpl): PythonBridge

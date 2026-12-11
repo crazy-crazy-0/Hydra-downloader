@@ -4,7 +4,6 @@ import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 
 class FormattersTest {
-
     @Test
     fun `formats bytes in binary units`() {
         assertThat(Formatters.bytes(512L)).isEqualTo("512 B")

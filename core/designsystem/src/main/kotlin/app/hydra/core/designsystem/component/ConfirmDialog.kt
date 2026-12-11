@@ -25,11 +25,12 @@ public fun ConfirmDialog(
         confirmButton = {
             Button(
                 onClick = onConfirm,
-                colors = if (destructive) {
-                    ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
-                } else {
-                    ButtonDefaults.buttonColors()
-                },
+                colors =
+                    if (destructive) {
+                        ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                    } else {
+                        ButtonDefaults.buttonColors()
+                    },
             ) { Text(confirmLabel) }
         },
         dismissButton = {
