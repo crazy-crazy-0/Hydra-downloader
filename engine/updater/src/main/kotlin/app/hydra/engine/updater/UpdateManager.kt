@@ -90,8 +90,11 @@ public class UpdateManager
             version: String,
         ): HydraResult<Unit> =
             withContext(ioDispatcher) {
-                val manifest = fetchManifest()
-                if (manifest is HydraResult.Failure) return@withContext manifest
+                val manifest =
+                    when (val result = fetchManifest()) {
+                        is HydraResult.Failure -> return@withContext result
+                        is HydraResult.Success -> result.value
+                    }
                 val entry =
                     manifest.value.entries.firstOrNull {
                         it.module.equals(module.name, ignoreCase = true) && it.version == version
