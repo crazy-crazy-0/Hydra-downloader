@@ -44,6 +44,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
+    testImplementation(libs.junit)
+    testImplementation(libs.truth)
     implementation(project(":core:domain"))
     implementation(project(":core:model"))
     implementation(project(":core:common"))
