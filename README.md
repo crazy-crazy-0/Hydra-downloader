@@ -30,8 +30,10 @@ into `filesDir/engines/` at runtime by the Update Center (§37).
 adb install -r app-full-debug.apk     # or copy it to the device and tap it
 ```
 
-CI publishes `app-full-debug.apk` on every green run of **Android CI** (Actions → the run →
-Artifacts → `hydra-debug-apk`). It is debug-signed by AGP, ~67 MB because it carries CPython and
+CI publishes the APK three ways: as the `hydra-debug-apk` artifact on every run, as a rolling
+[`latest` pre-release](https://github.com/crazy-crazy-0/Hydra-downloader/releases/tag/latest)
+refreshed on every green push to `main`, and as a versioned pre-release whenever a `v*` tag is pushed
+(`git tag v1.0.0 && git push origin v1.0.0`). It is debug-signed by AGP, ~67 MB because it carries CPython and
 three ABIs, and it starts in demo mode so the UI works before yt-dlp is installed.
 
 ## Module map
